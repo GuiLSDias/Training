@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hub de Treinamento</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --text: #1A1A18;
+    --muted: #6B6B65;
+    --border: #E2DED6;
+    --primary: #3C3489;
+    --primary-light: #EEEDFE;
+    --secondary: #0F6E56;
+    --secondary-light: #E1F5EE;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--text);
+    color: #F7F5F0;
+    padding: 64px 48px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 40px solid rgba(255,255,255,.05);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 28px solid rgba(255,255,255,.03);
+  }
+  .cover-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: rgba(247,245,240,.5);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+  .cover h1 {
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    max-width: 600px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .cover h1 span { color: #9FE1CB; }
+  .cover-desc {
+    font-size: 16px;
+    color: rgba(247,245,240,.7);
+    max-width: 480px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* MENU GRID */
+  .content {
+    padding: 64px 48px;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .menu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,0,0,.06);
+    border-color: #d1cdc4;
+  }
+  
+  .menu-card::after {
+    content: '→';
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    font-size: 20px;
+    color: var(--muted);
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  
+  .menu-card:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+    color: var(--text);
+  }
+
+  .card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 24px;
+  }
+  
+  .icon-purple {
+    background: var(--primary-light);
+    color: var(--primary);
+  }
+  
+  .icon-teal {
+    background: var(--secondary-light);
+    color: var(--secondary);
+  }
+
+  .card-title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    letter-spacing: -.02em;
+  }
+
+  .card-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    flex: 1;
+  }
+
+  .card-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: auto;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 768px) {
+    .cover { padding: 48px 24px; }
+    .content { padding: 40px 24px; }
+    .cover h1 { font-size: 32px; }
+    .menu-card { padding: 24px; }
+    .menu-card::after { top: 24px; right: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-label">Central de Treinamento</div>
+  <h1>Hub de <span>Programas</span><br>de Treino</h1>
+  <p class="cover-desc">Selecione o programa de treinamento que deseja visualizar para acessar as planilhas detalhadas.</p>
+</div>
+
+<div class="content">
+  <div class="menu-grid">
+    <a href="ficha_treino.html" class="menu-card">
+      <div class="card-icon icon-purple">🏋️</div>
+      <h2 class="card-title">Fichas de Treino</h2>
+      <p class="card-desc">Programas padronizados focados em academia e corrida com variações de níveis (Iniciante, Intermediário, Avançado) e objetivos (Equilíbrio, Força, Corrida).</p>
+      <div class="card-tags">
+        <span class="tag">Templates</span>
+        <span class="tag">Academia</span>
+        <span class="tag">Corrida</span>
+      </div>
+    </a>
+
+    <a href="ficha_personalizada.html" class="menu-card">
+      <div class="card-icon icon-teal">🎯</div>
+      <h2 class="card-title">Ficha Personalizada</h2>
+      <p class="card-desc">Programa estruturado e periodizado em 3 fases, com foco em corrida mais forte e shape atlético, adaptado com protocolo de segurança para SCCE.</p>
+      <div class="card-tags">
+        <span class="tag">Protocolo SCCE</span>
+        <span class="tag">3 Fases</span>
+        <span class="tag">Personalizado</span>
+      </div>
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

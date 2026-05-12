@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fichas de Treino</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --text: #1A1A18;
+    --muted: #6B6B65;
+    --border: #E2DED6;
+    --gym-main: #3C3489;
+    --gym-light: #EEEDFE;
+    --gym-mid: #7F77DD;
+    --run-main: #0F6E56;
+    --run-light: #E1F5EE;
+    --run-mid: #1D9E75;
+    --rest-main: #5F5E5A;
+    --rest-light: #F1EFE8;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --red: #A32D2D;
+    --red-light: #FCEBEB;
+    --green: #3B6D11;
+    --green-light: #EAF3DE;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--text);
+    color: #F7F5F0;
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 40px solid rgba(255,255,255,.05);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: 40%;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 28px solid rgba(255,255,255,.04);
+  }
+  .cover-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: rgba(247,245,240,.5);
+    margin-bottom: 16px;
+  }
+  .cover h1 {
+    font-size: 38px;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    max-width: 520px;
+    margin-bottom: 24px;
+  }
+  .cover h1 span { color: #9FE1CB; }
+  .cover-desc {
+    font-size: 15px;
+    color: rgba(247,245,240,.65);
+    max-width: 420px;
+    line-height: 1.7;
+  }
+
+  .back-link { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,.7); text-decoration: none; font-size: 13px; margin-bottom: 20px; transition: color .2s; position: relative; z-index: 10; }
+  .back-link:hover { color: #fff; }
+
+  /* SELECTOR */
+  .selector-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 48px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,.04);
+  }
+  .sel-label { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+  .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    font-size: 13px; font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .18s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .pill:hover { border-color: var(--text); color: var(--text); }
+  .pill.active-goal-balanced { background: var(--gym-main); border-color: var(--gym-main); color: #fff; }
+  .pill.active-goal-strength { background: #D85A30; border-color: #D85A30; color: #fff; }
+  .pill.active-goal-running { background: var(--run-main); border-color: var(--run-main); color: #fff; }
+  .pill.active-level { background: var(--text); border-color: var(--text); color: #fff; }
+  .sep { width: 1px; height: 32px; background: var(--border); }
+
+  /* CONTENT */
+  .content { padding: 40px 48px 64px; }
+
+  .plan-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    margin-bottom: 32px; gap: 16px; flex-wrap: wrap;
+  }
+  .plan-title { font-size: 26px; font-weight: 600; letter-spacing: -.02em; }
+  .plan-subtitle { font-size: 14px; color: var(--muted); margin-top: 4px; }
+  .plan-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid;
+    letter-spacing: .04em;
+  }
+  .tag-gym { background: var(--gym-light); color: var(--gym-main); border-color: #AFA9EC; }
+  .tag-run { background: var(--run-light); color: var(--run-main); border-color: #5DCAA5; }
+  .tag-days { background: var(--amber-light); color: var(--amber); border-color: #FAC775; }
+
+  /* WEEKLY GRID */
+  .week-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+  .day-col {
+    background: var(--surface);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .day-header {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-align: center;
+    padding: 8px 4px 6px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .day-body { padding: 10px 8px 12px; text-align: center; }
+  .day-type-icon {
+    width: 32px; height: 32px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 16px; margin-bottom: 7px;
+  }
+  .icon-gym { background: var(--gym-light); }
+  .icon-run { background: var(--run-light); }
+  .icon-rest { background: var(--rest-light); }
+  .icon-light { background: var(--amber-light); }
+  .day-type-name { font-size: 11px; font-weight: 600; margin-bottom: 4px; }
+  .gym-name { color: var(--gym-main); }
+  .run-name { color: var(--run-main); }
+  .rest-name { color: var(--rest-main); }
+  .light-name { color: var(--amber); }
+  .day-detail { font-size: 10px; color: var(--muted); line-height: 1.4; }
+  .intensity-bar { display: flex; justify-content: center; gap: 2px; margin-top: 7px; }
+  .ibar { width: 20px; height: 3px; border-radius: 2px; }
+  .ibar-on-high { background: #D85A30; }
+  .ibar-on-mid { background: #EF9F27; }
+  .ibar-on-low { background: #639922; }
+  .ibar-off { background: var(--border); }
+
+  /* SECTIONS */
+  .sections { display: flex; flex-direction: column; gap: 32px; }
+
+  .section-card {
+    background: var(--surface);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .section-head {
+    padding: 16px 20px;
+    display: flex; align-items: center; gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .section-head h2 { font-size: 16px; font-weight: 600; }
+  .section-head p { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .section-body { padding: 20px; }
+
+  /* WORKOUT TABLE */
+  .workout-block { margin-bottom: 24px; }
+  .workout-block:last-child { margin-bottom: 0; }
+  .block-day-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: .08em;
+    color: var(--muted); text-transform: uppercase;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .block-day-label::after { content:''; flex:1; height:1px; background: var(--border); }
+
+  table.ex-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.ex-table th {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; letter-spacing: .07em;
+    color: var(--muted); text-align: left;
+    padding: 0 8px 8px 0; font-weight: 400;
+    text-transform: uppercase; border-bottom: 1px solid var(--border);
+  }
+  table.ex-table td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.4; }
+  table.ex-table tr:last-child td { border-bottom: none; }
+  table.ex-table td:first-child { font-weight: 500; }
+  .series-cell { color: var(--muted); white-space: nowrap; }
+  .note-cell { color: var(--muted); font-size: 12px; }
+  .muscle-tag {
+    display: inline-block; font-size: 10px;
+    background: var(--gym-light); color: var(--gym-main);
+    padding: 2px 7px; border-radius: 3px; margin-left: 6px;
+    font-weight: 400; vertical-align: middle;
+  }
+  .run-tag {
+    display: inline-block; font-size: 10px;
+    background: var(--run-light); color: var(--run-main);
+    padding: 2px 7px; border-radius: 3px; margin-left: 6px;
+    font-weight: 400; vertical-align: middle;
+  }
+
+  /* TIP BOX */
+  .tip-box {
+    background: var(--amber-light);
+    border: 1px solid #FAC775;
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #633806;
+    line-height: 1.6;
+    margin-top: 20px;
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .tip-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  /* NUTRITION BLOCK */
+  .nutri-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 4px; }
+  .nutri-card {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 14px;
+    border: 1px solid var(--border);
+  }
+  .nutri-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .nutri-val { font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+  .nutri-unit { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .nutri-note { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+  /* PRINT */
+  @media print {
+    .selector-bar { display: none; }
+    .cover { padding: 32px; }
+    body { background: #fff; }
+  }
+
+  @media (max-width: 768px) {
+    .cover, .selector-bar, .content { padding-left: 20px; padding-right: 20px; }
+    .week-grid { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .nutri-grid { grid-template-columns: repeat(3, 1fr); }
+    .cover h1 { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <a href="index.html" class="back-link">← Voltar para Home</a>
+  <div class="cover-label">Programa de Treino Personalizado</div>
+  <h1>Academia + <span>Corrida</span><br>em harmonia</h1>
+  <p class="cover-desc">Fichas completas com exercícios, séries, ritmos e orientações nutricionais — selecione seu objetivo e nível abaixo.</p>
+</div>
+
+<div class="selector-bar">
+  <span class="sel-label">Objetivo</span>
+  <div class="pill-group" id="goal-pills">
+    <button class="pill active-goal-balanced" data-goal="balanced">⚖ Equilíbrio</button>
+    <button class="pill" data-goal="strength">💪 Força</button>
+    <button class="pill" data-goal="running">🏃 Corrida</button>
+  </div>
+  <div class="sep"></div>
+  <span class="sel-label">Nível</span>
+  <div class="pill-group" id="level-pills">
+    <button class="pill active-level" data-level="beg">Iniciante</button>
+    <button class="pill" data-level="int">Intermediário</button>
+    <button class="pill" data-level="adv">Avançado</button>
+  </div>
+</div>
+
+<div class="content" id="main-content"></div>
+
+<script>
+const DAYS = ['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+const ICONS = { gym:'🏋', run:'🏃', rest:'😴', light:'🚶' };
+
+const PLANS = {
+  balanced: {
+    beg: {
+      title: 'Equilíbrio — Iniciante',
+      subtitle: '3–4 sessões por semana · Constrói base aeróbica e muscular',
+      gymDays: 2, runDays: 2,
+      week: [
+        { type:'gym',   name:'Academia', detail:'Superiores + core', intensity:2 },
+        { type:'run',   name:'Corrida',  detail:'Corrida fácil 30–40min', intensity:1 },
+        { type:'rest',  name:'Descanso', detail:'Recuperação total', intensity:0 },
+        { type:'gym',   name:'Academia', detail:'Inferiores', intensity:2 },
+        { type:'rest',  name:'Descanso', detail:'Recuperação total', intensity:0 },
+        { type:'run',   name:'Corrida',  detail:'Long run 40–50min', intensity:2 },
+        { type:'rest',  name:'Descanso', detail:'Recuperação total', intensity:0 },
+      ],
+      workouts: [
+        {
+          day: 'Segunda — Academia: Superiores + Core',
+          exercises: [
+            { name:'Supino inclinado com halteres', series:'3×10–12', rest:'60s', note:'Controle a descida em 3s' },
+            { name:'Remada curvada com barra', series:'3×10–12', rest:'60s', note:'Cotovelos perto do corpo' },
+            { name:'Desenvolvimento dumbbell', series:'3×10', rest:'60s', note:'' },
+            { name:'Rosca direta', series:'2×12', rest:'45s', note:'' },
+            { name:'Tríceps corda', series:'2×12', rest:'45s', note:'' },
+            { name:'Prancha frontal', series:'3×30s', rest:'30s', note:'Progredir 5s/semana' },
+          ]
+        },
+        {
+          day: 'Terça — Corrida: Aeróbico leve',
+          exercises: [
+            { name:'Aquecimento caminhada', series:'5min', rest:'—', note:'Ritmo confortável' },
+            { name:'Corrida contínua fácil', series:'25–35min', rest:'—', note:'Zona 2 · conseguir conversar' },
+            { name:'Volta ativa / alongamento', series:'5min', rest:'—', note:'Panturrilha, quadríceps, isquiotibial' },
+          ]
+        },
+        {
+          day: 'Quinta — Academia: Inferiores',
+          exercises: [
+            { name:'Agachamento livre', series:'4×10', rest:'90s', note:'Profundidade paralela' },
+            { name:'Leg press 45°', series:'3×12', rest:'75s', note:'' },
+            { name:'Cadeira extensora', series:'3×12', rest:'60s', note:'Descida controlada' },
+            { name:'Mesa flexora', series:'3×12', rest:'60s', note:'' },
+            { name:'Elevação de panturrilha em pé', series:'3×15', rest:'45s', note:'' },
+            { name:'Abdominal infra', series:'3×15', rest:'30s', note:'' },
+          ]
+        },
+        {
+          day: 'Sábado — Corrida: Long run',
+          exercises: [
+            { name:'Caminhada ativação', series:'5min', rest:'—', note:'' },
+            { name:'Long run pace confortável', series:'35–45min', rest:'—', note:'Zona 2 · mais lento que o normal' },
+            { name:'Alongamento completo', series:'10min', rest:'—', note:'Foco em quadril e panturrilha' },
+          ]
+        },
+      ],
+      nutrition: { kcal:'2200–2600', prot:'140–160g', cho:'240–280g', fat:'60–75g', note:'Nos dias de treino de pernas, aumente CHO em +30–50g. Nos dias de descanso, reduza calorias em ~200 kcal.' },
+      tip: 'Foque em consistência antes de intensidade. Completar as semanas sem pular dias é mais importante do que aumentar carga nesta fase.'
+    },
+    int: {
+      title: 'Equilíbrio — Intermediário',
+      subtitle: '5 sessões por semana · Desenvolve hipertrofia e resistência aeróbica',
+      gymDays: 3, runDays: 2,
+      week: [
+        { type:'gym',  name:'Academia', detail:'Superiores + core', intensity:2 },
+        { type:'run',  name:'Corrida',  detail:'Intervalado 30–40min', intensity:3 },
+        { type:'gym',  name:'Academia', detail:'Inferiores volume', intensity:2 },
+        { type:'light',name:'Ativo leve',detail:'Mobilidade', intensity:1 },
+        { type:'gym',  name:'Academia', detail:'Full body / push', intensity:2 },
+        { type:'run',  name:'Corrida',  detail:'Long run 50–70min', intensity:2 },
+        { type:'rest', name:'Descanso', detail:'Recuperação total', intensity:0 },
+      ],
+      workouts: [
+        {
+          day: 'Segunda — Academia: Superiores + Core',
+          exercises: [
+            { name:'Supino reto com barra', series:'4×8–10', rest:'90s', note:'RPE 8/10 nas últimas reps' },
+            { name:'Pulldown frente neutro', series:'4×10', rest:'75s', note:'' },
+            { name:'Desenvolvimento Arnold', series:'3×10', rest:'75s', note:'' },
+            { name:'Crucifixo inclinado', series:'3×12', rest:'60s', note:'' },
+            { name:'Rosca martelo', series:'3×10', rest:'60s', note:'' },
+            { name:'Tríceps testa barra EZ', series:'3×10', rest:'60s', note:'' },
+            { name:'Ab-wheel rollout', series:'3×8', rest:'45s', note:'Ou prancha com elevação de braço' },
+          ]
+        },
+        {
+          day: 'Terça — Corrida: Intervalado',
+          exercises: [
+            { name:'Aquecimento trotinho leve', series:'10min', rest:'—', note:'' },
+            { name:'Intervalos 6×400m', series:'6 rep', rest:'90s entre', note:'Ritmo 5km · percepção de esforço alta' },
+            { name:'Desaquecimento corrida leve', series:'5min', rest:'—', note:'Zona 1' },
+            { name:'Mobilidade dinâmica', series:'5min', rest:'—', note:'Círculos de quadril, leg swing' },
+          ]
+        },
+        {
+          day: 'Quarta — Academia: Inferiores',
+          exercises: [
+            { name:'Agachamento búlgaro', series:'4×10/lado', rest:'90s', note:'Halteres ou barra' },
+            { name:'Leg press 45°', series:'4×12', rest:'75s', note:'Variação de pegada' },
+            { name:'Stiff com barra', series:'3×12', rest:'75s', note:'Ativação isquiotibial' },
+            { name:'Cadeira adutora', series:'3×15', rest:'45s', note:'' },
+            { name:'Elevação de panturrilha sentado', series:'4×15', rest:'45s', note:'' },
+            { name:'Avanço caminhando com halteres', series:'3×12/lado', rest:'60s', note:'' },
+          ]
+        },
+        {
+          day: 'Quinta — Ativo: Mobilidade',
+          exercises: [
+            { name:'Mobilidade de quadril', series:'10min', rest:'—', note:'World greatest stretch, 90/90' },
+            { name:'Foam roller', series:'10min', rest:'—', note:'Quadríceps, TI, panturrilha' },
+            { name:'Yoga / alongamento global', series:'15min', rest:'—', note:'Opcional' },
+          ]
+        },
+        {
+          day: 'Sexta — Academia: Full body / Push',
+          exercises: [
+            { name:'Supino inclinado com halteres', series:'3×10', rest:'75s', note:'' },
+            { name:'Agachamento goblet', series:'3×12', rest:'75s', note:'Foco em técnica' },
+            { name:'Remada unilateral', series:'3×10/lado', rest:'60s', note:'' },
+            { name:'Elevação lateral', series:'3×14', rest:'45s', note:'' },
+            { name:'Abdução quadril cable', series:'3×15', rest:'45s', note:'Estabilização' },
+            { name:'Prancha lateral', series:'3×30s/lado', rest:'30s', note:'' },
+          ]
+        },
+        {
+          day: 'Sábado — Corrida: Long run',
+          exercises: [
+            { name:'Caminhada ativação', series:'5min', rest:'—', note:'' },
+            { name:'Long run pace leve', series:'45–60min', rest:'—', note:'Zona 2 · ~70% da FC máx' },
+            { name:'Strides finais', series:'4×20s', rest:'60s', note:'Opcional · ritmo de 1km' },
+            { name:'Alongamento completo', series:'10–15min', rest:'—', note:'' },
+          ]
+        },
+      ],
+      nutrition: { kcal:'2600–3000', prot:'160–185g', cho:'300–340g', fat:'65–80g', note:'Pré-treino (30–60min antes): 30–50g de carboidrato. Long run >50min: gel ou banana a cada 45min. Proteína logo após a musculação.' },
+      tip: 'A quarta-feira leve é estratégica — não a substitua por treino pesado. Ela garante que cheguemos ao long run de sábado com o sistema nervoso recuperado.'
+    },
+    adv: {
+      title: 'Equilíbrio — Avançado',
+      subtitle: '6 sessões por semana · Maximiza força e performance aeróbica',
+      gymDays: 3, runDays: 3,
+      week: [
+        { type:'gym',  name:'Academia', detail:'Puxar + core', intensity:3 },
+        { type:'run',  name:'Corrida',  detail:'Tempo run 45min', intensity:3 },
+        { type:'gym',  name:'Academia', detail:'Empurrar', intensity:2 },
+        { type:'run',  name:'Corrida',  detail:'Fácil 40min', intensity:1 },
+        { type:'gym',  name:'Academia', detail:'Pernas hipertrofia', intensity:3 },
+        { type:'run',  name:'Corrida',  detail:'Long run 70–90min', intensity:2 },
+        { type:'light',name:'Ativo leve',detail:'Yoga / mobilidade', intensity:1 },
+      ],
+      workouts: [
+        {
+          day: 'Segunda — Academia: Puxar + Core',
+          exercises: [
+            { name:'Barra fixa lastrada', series:'4×6–8', rest:'120s', note:'Adicionar carga progressiva' },
+            { name:'Remada Yates', series:'4×8', rest:'90s', note:'Pegada supinada' },
+            { name:'Pullover com halter', series:'3×12', rest:'60s', note:'Expansão torácica' },
+            { name:'Rosca concentrada', series:'3×10/lado', rest:'60s', note:'' },
+            { name:'Face pull na polia', series:'3×15', rest:'45s', note:'Saúde do manguito' },
+            { name:'Pallof press', series:'3×12/lado', rest:'45s', note:'Anti-rotação' },
+            { name:'RKC plank', series:'3×20s', rest:'30s', note:'Máxima tensão' },
+          ]
+        },
+        {
+          day: 'Terça — Corrida: Tempo run',
+          exercises: [
+            { name:'Aquecimento 10–15min', series:'fácil', rest:'—', note:'Aceleração gradual' },
+            { name:'Tempo run contínuo', series:'20–25min', rest:'—', note:'Ritmo de limiar · "difícil mas sustentável"' },
+            { name:'Trote leve', series:'5–10min', rest:'—', note:'' },
+            { name:'Drills + mobilidade', series:'10min', rest:'—', note:'A-skip, B-skip, ankling' },
+          ]
+        },
+        {
+          day: 'Quarta — Academia: Empurrar',
+          exercises: [
+            { name:'Supino reto barra (força)', series:'5×5', rest:'180s', note:'Progressão linear de carga' },
+            { name:'Desenvolvimento com barra', series:'4×8', rest:'120s', note:'Pé fechado' },
+            { name:'Mergulho lastrado', series:'3×8', rest:'90s', note:'' },
+            { name:'Elevação lateral com cabos', series:'4×15', rest:'45s', note:'Tensão constante' },
+            { name:'Extensão de tríceps overhead', series:'3×12', rest:'60s', note:'Porção longa' },
+          ]
+        },
+        {
+          day: 'Quinta — Corrida: Fácil / Recuperação',
+          exercises: [
+            { name:'Corrida muito leve', series:'35–40min', rest:'—', note:'Zona 1 · FC abaixo de 70%' },
+            { name:'Alongamento dinâmico leve', series:'8min', rest:'—', note:'' },
+          ]
+        },
+        {
+          day: 'Sexta — Academia: Pernas',
+          exercises: [
+            { name:'Levantamento terra', series:'4×5', rest:'180s', note:'Ponto alto da semana · RPE 8–9' },
+            { name:'Agachamento búlgaro', series:'4×10/lado', rest:'90s', note:'' },
+            { name:'Leg curl em pé (unilateral)', series:'4×12', rest:'60s', note:'Isquiotibial isolado' },
+            { name:'Elevação de panturrilha borriqueta', series:'5×12', rest:'60s', note:'' },
+            { name:'Hip thrust com barra', series:'4×10', rest:'75s', note:'Glúteo máximo' },
+            { name:'Abdução de quadril na máquina', series:'3×20', rest:'45s', note:'' },
+          ]
+        },
+        {
+          day: 'Sábado — Corrida: Long run',
+          exercises: [
+            { name:'Aquecimento caminhada', series:'5min', rest:'—', note:'' },
+            { name:'Long run progressivo', series:'65–80min', rest:'—', note:'Inicia Zona 2 · termina Zona 3' },
+            { name:'Strides', series:'6×20s', rest:'60s', note:'Ao final do long run' },
+            { name:'Alongamento + foam roller', series:'15min', rest:'—', note:'Prioritário!' },
+          ]
+        },
+      ],
+      nutrition: { kcal:'3000–3500', prot:'185–210g', cho:'370–420g', fat:'75–90g', note:'Dia de levantamento terra (sexta) e long run (sábado): carboidratos altos. Dia de descanso (domingo): reduzir CHO, manter proteína.' },
+      tip: 'Com 6 sessões semanais, o sono é o fator limitante número 1. Menos de 7h/noite reduz síntese proteica e aumenta risco de lesão mais do que qualquer variável de treino.'
+    }
+  },
+
+  strength: {
+    beg: {
+      title: 'Foco em Força — Iniciante',
+      subtitle: '3–4 sessões por semana · Base de força com condicionamento leve',
+      gymDays: 3, runDays: 1,
+      week: [
+        { type:'gym',  name:'Academia', detail:'Superiores força', intensity:3 },
+        { type:'run',  name:'Corrida',  detail:'Corrida leve 25min', intensity:1 },
+        { type:'rest', name:'Descanso', detail:'Recuperação total', intensity:0 },
+        { type:'gym',  name:'Academia', detail:'Inferiores força', intensity:3 },
+        { type:'rest', name:'Descanso', detail:'Recuperação total', intensity:0 },
+        { type:'gym',  name:'Academia', detail:'Full body', intensity:2 },
+        { type:'light',name:'Ativo leve',detail:'Caminhada 30min', intensity:1 },
+      ],
+      workouts: [
+        {
+          day: 'Segunda — Academia: Superiores (Força)',
+          exercises: [
+            { name:'Supino reto com barra', series:'5×5', rest:'180s', note:'Carga: consegue fazer 6ª rep com dificuldade' },
+            { name:'Remada curvada pronada', series:'5×5', rest:'180s', note:'Par com supino' },
+            { name:'Desenvolvimento militar', series:'3×6–8', rest:'120s', note:'' },
+            { name:'Rosca direta EZ', series:'3×8', rest:'90s', note:'' },
+            { name:'Tríceps francês', series:'3×8', rest:'90s', note:'' },
+          ]
+        },
+        {
+          day: 'Terça — Corrida: Aeróbico leve',
+          exercises: [
+            { name:'Caminhada aquecimento', series:'5min', rest:'—', note:'' },
+            { name:'Corrida leve', series:'20–25min', rest:'—', note:'Zona 2 · apenas condicionar o sistema aeróbico' },
+            { name:'Caminhada resfriamento', series:'5min', rest:'—', note:'' },
+          ]
+        },
+        {
+          day: 'Quinta — Academia: Inferiores (Força)',
+          exercises: [
+            { name:'Agachamento livre', series:'5×5', rest:'180–240s', note:'Exercício principal da semana' },
+            { name:'Leg press 45°', series:'3×8', rest:'120s', note:'Suplementar ao agachamento' },
+            { name:'Stiff com barra', series:'3×8', rest:'120s', note:'Isquiotibial / cadeia posterior' },
+            { name:'Panturrilha no leg press', series:'4×12', rest:'60s', note:'' },
+          ]
+        },
+        {
+          day: 'Sábado — Academia: Full body',
+          exercises: [
+            { name:'Levantamento terra (leve)', series:'3×8', rest:'120s', note:'60–70% da carga máx · técnica' },
+            { name:'Supino inclinado halteres', series:'3×10', rest:'90s', note:'' },
+            { name:'Pulldown frente', series:'3×10', rest:'90s', note:'' },
+            { name:'Avanço com halteres', series:'3×10/lado', rest:'75s', note:'' },
+            { name:'Prancha frontal', series:'3×40s', rest:'30s', note:'' },
+          ]
+        },
+      ],
+      nutrition: { kcal:'2300–2700', prot:'150–175g', cho:'220–260g', fat:'65–80g', note:'Proteína é a prioridade. Distribua em 4–5 refeições. Pré-treino de força: carboidrato + proteína 1h antes.' },
+      tip: 'Na fase iniciante de força, a progressão de carga semanal é possível e esperada. Anote as cargas em cada treino e tente adicionar 2.5kg por semana nos exercícios principais.'
+    },
+    int: {
+      title: 'Foco em Força — Intermediário',
+      subtitle: '5 sessões por semana · Hipertrofia + força com cardio de suporte',
+      gymDays: 4, runDays: 1,
+      week: [
+        { type:'gym',  name:'Academia', detail:'Empurrar força', intensity:3 },
+        { type:'run',  name:'Corrida',  detail:'Corrida fácil 30min', intensity:1 },
+        { type:'gym',  name:'Academia', detail:'Pernas força', intensity:3 },
+        { type:'rest', name:'Descanso', detail:'Recuperação total', intensity:0 },
+        { type:'gym',  name:'Academia', detail:'Puxar + core', intensity:3 },
+        { type:'run',  name:'Corrida',  detail:'Corrida moderada 40min', intensity:2 },
+        { type:'gym',  name:'Academia', detail:'Pernas volume', intensity:2 },
+      ],
+      workouts: [
+        {
+          day: 'Segunda — Academia: Empurrar (Força)',
+          exercises: [
+            { name:'Supino reto barra', series:'5×3–5', rest:'240s', note:'Pesado · 85–90% 1RM estimado' },
+            { name:'Supino inclinado halteres', series:'4×8', rest:'120s', note:'Volume' },
+            { name:'Desenvolvimento militar barra', series:'4×6', rest:'150s', note:'' },
+            { name:'Elevação lateral cabo', series:'4×15', rest:'45s', note:'' },
+            { name:'Mergulho no banco', series:'3×12', rest:'60s', note:'Ou tríceps corda' },
+          ]
+        },
+        {
+          day: 'Terça — Corrida: Fácil',
+          exercises: [
+            { name:'Corrida contínua leve', series:'30min', rest:'—', note:'Zona 2 · recuperação ativa pós-peito' },
+            { name:'Mobilidade torácica + ombros', series:'8min', rest:'—', note:'Foam roller coluna, abertura de peito' },
+          ]
+        },
+        {
+          day: 'Quarta — Academia: Pernas (Força)',
+          exercises: [
+            { name:'Agachamento livre', series:'5×4–6', rest:'240s', note:'Principal · aumentar carga semanalmente' },
+            { name:'Levantamento terra romeno', series:'4×8', rest:'120s', note:'Ativação posterior' },
+            { name:'Afundo com barra nas costas', series:'3×8/lado', rest:'90s', note:'' },
+            { name:'Leg curl deitado', series:'3×12', rest:'60s', note:'' },
+            { name:'Panturrilha em pé máquina', series:'4×12', rest:'60s', note:'' },
+          ]
+        },
+        {
+          day: 'Sexta — Academia: Puxar + Core',
+          exercises: [
+            { name:'Barra fixa lastrada', series:'5×4–6', rest:'180s', note:'Progressão de carga' },
+            { name:'Remada Pendlay', series:'4×6', rest:'150s', note:'Explosiva na subida' },
+            { name:'Serrote unilateral', series:'3×10/lado', rest:'75s', note:'' },
+            { name:'Rosca direta barra', series:'4×8', rest:'75s', note:'' },
+            { name:'Abdômen em roda', series:'3×10', rest:'60s', note:'Ab-wheel' },
+            { name:'Dead bug', series:'3×10/lado', rest:'45s', note:'Estabilização lombar' },
+          ]
+        },
+        {
+          day: 'Sábado — Corrida: Moderada',
+          exercises: [
+            { name:'Corrida contínua', series:'35–40min', rest:'—', note:'Zona 2–3 · leve a moderada' },
+            { name:'Alongamento cadeia posterior', series:'10min', rest:'—', note:'Isquiotibial, glúteo, lombar' },
+          ]
+        },
+        {
+          day: 'Domingo — Academia: Pernas (Volume)',
+          exercises: [
+            { name:'Leg press 45°', series:'5×15', rest:'90s', note:'Pump · carga 60% 1RM' },
+            { name:'Cadeira extensora', series:'4×15', rest:'60s', note:'' },
+            { name:'Mesa flexora', series:'4×15', rest:'60s', note:'' },
+            { name:'Abdução quadril máquina', series:'3×20', rest:'45s', note:'' },
+            { name:'Panturrilha leg press', series:'5×20', rest:'45s', note:'' },
+          ]
+        },
+      ],
+      nutrition: { kcal:'2800–3200', prot:'175–200g', cho:'310–360g', fat:'70–85g', note:'Dia de agachamento (quarta): maior ingestão de carboidratos. BCAA ou proteína pré-treino nos dias de força máxima.' },
+      tip: 'Nos dias de força máxima (5×3-5 reps), o aquecimento progressivo é essencial: faça séries com 50%, 70%, 85% e então a carga de trabalho. Não pule o aquecimento.'
+    },
+    adv: {
+      title: 'Foco em Força — Avançado',
+      subtitle: '6 sessões por semana · Powerlifting / Força com cardio de manutenção',
+      gymDays: 5, runDays: 1,
+      week: [
+        { type:'gym',  name:'Academia', detail:'Lower A força', intensity:3 },
+        { type:'gym',  name:'Academia', detail:'Upper A força', intensity:3 },
+        { type:'run',  name:'Corrida',  detail:'Corrida fácil 35min', intensity:1 },
+        { type:'gym',  name:'Academia', detail:'Lower B força', intensity:3 },
+        { type:'gym',  name:'Academia', detail:'Upper B força', intensity:3 },
+        { type:'run',  name:'Corrida',  detail:'Corrida moderada 45min', intensity:2 },
+        { type:'rest', name:'Descanso', detail:'Recuperação total', intensity:0 },
+      ],
+      workouts: [
+        {
+          day: 'Segunda — Academia: Lower A (Agachamento)',
+          exercises: [
+            { name:'Agachamento livre', series:'5×3 + 1×AMRAP', rest:'300s', note:'80% 1RM nas 5×3 · AMRAP com 70%' },
+            { name:'Levantamento terra romeno', series:'4×8', rest:'120s', note:'' },
+            { name:'Avanço com barra', series:'3×10/lado', rest:'90s', note:'' },
+            { name:'Leg curl deitado', series:'4×12', rest:'75s', note:'' },
+            { name:'Panturrilha em pé', series:'5×12', rest:'60s', note:'' },
+            { name:'Oblíquos no cabo', series:'3×15/lado', rest:'45s', note:'' },
+          ]
+        },
+        {
+          day: 'Terça — Academia: Upper A (Supino)',
+          exercises: [
+            { name:'Supino reto barra', series:'5×3 + 1×AMRAP', rest:'300s', note:'Principal da semana' },
+            { name:'Desenvolvimento militar', series:'4×8', rest:'120s', note:'' },
+            { name:'Remada curvada', series:'4×8', rest:'120s', note:'' },
+            { name:'Mergulho lastrado', series:'4×8', rest:'90s', note:'' },
+            { name:'Barra fixa lastrada', series:'4×6', rest:'90s', note:'' },
+          ]
+        },
+        {
+          day: 'Quarta — Corrida: Fácil',
+          exercises: [
+            { name:'Corrida leve', series:'30–35min', rest:'—', note:'Zona 2 · recuperação entre dias de força' },
+            { name:'Mobilidade quadril + coluna', series:'10min', rest:'—', note:'90/90, pigeon pose, world greatest' },
+          ]
+        },
+        {
+          day: 'Quinta — Academia: Lower B (Terra)',
+          exercises: [
+            { name:'Levantamento terra convencional', series:'5×3 + 1×AMRAP', rest:'300s', note:'Ponto alto da semana' },
+            { name:'Agachamento front squat', series:'4×6', rest:'150s', note:'Desenvolvimento frontal de coxa' },
+            { name:'Hip thrust barra', series:'4×10', rest:'90s', note:'Glúteo máximo' },
+            { name:'Leg press estreito', series:'3×12', rest:'75s', note:'Foco em vasto lateral' },
+            { name:'Panturrilha sentado', series:'5×15', rest:'45s', note:'' },
+          ]
+        },
+        {
+          day: 'Sexta — Academia: Upper B (Volume)',
+          exercises: [
+            { name:'Supino inclinado halteres', series:'4×10', rest:'90s', note:'Volume' },
+            { name:'Desenvolvimento Arnold', series:'4×10', rest:'90s', note:'' },
+            { name:'Pulldown pegada neutra', series:'4×10', rest:'90s', note:'' },
+            { name:'Fly crossover alto-baixo', series:'3×15', rest:'60s', note:'' },
+            { name:'Rosca EZ inclinado', series:'3×12', rest:'60s', note:'Cabeça longa bíceps' },
+            { name:'Tríceps corda lowering', series:'3×15', rest:'60s', note:'' },
+          ]
+        },
+        {
+          day: 'Sábado — Corrida: Moderada',
+          exercises: [
+            { name:'Corrida leve-moderada', series:'40–45min', rest:'—', note:'Zona 2–3 · não deve comprometer domingo de descanso' },
+            { name:'Foam roller completo', series:'10min', rest:'—', note:'Preparação para recuperação do domingo' },
+          ]
+        },
+      ],
+      nutrition: { kcal:'3200–3800', prot:'200–230g', cho:'400–460g', fat:'80–100g', note:'Coma mais nos dias de agachamento e levantamento terra. Creatina monoidratada 3–5g/dia é o suplemento com maior evidência para força.' },
+      tip: 'O AMRAP (As Many Reps As Possible) no final das séries principais é o principal indicador de progresso — anote o número toda semana. Subiu? Carga sobe na próxima.'
+    }
+  },
+
+  running: {
+    beg: {
+      title: 'Foco em Corrida — Iniciante',
+      subtitle: '4 sessões por semana · Base aeróbica com força preventiva',
+      gymDays: 1, runDays: 3,
+      week: [
+        { type:'run',  name:'Corrida',  detail:'Corrida fácil 30min', intensity:1 },
+        { type:'gym',  name:'Academia', detail:'Full body funcional', intensity:2 },
+        { type:'rest', name:'Descanso', detail:'Recuperação total', intensity:0 },
+        { type:'run',  name:'Corrida',  detail:'Intervalado 30min', intensity:2 },
+        { type:'rest', name:'Descanso', detail:'Recuperação total', intensity:0 },
+        { type:'run',  name:'Corrida',  detail:'Long run 40–50min', intensity:2 },
+        { type:'rest', name:'Descanso', detail:'Recuperação total', intensity:0 },
+      ],
+      workouts: [
+        {
+          day: 'Segunda — Corrida: Fácil',
+          exercises: [
+            { name:'Caminhada 5min', series:'aquecimento', rest:'—', note:'' },
+            { name:'Corrida contínua leve', series:'25–30min', rest:'—', note:'Zona 2 · consegue falar frases completas' },
+            { name:'Caminhada 5min', series:'resfriamento', rest:'—', note:'' },
+            { name:'Alongamento panturrilha + IT', series:'5min', rest:'—', note:'' },
+          ]
+        },
+        {
+          day: 'Terça — Academia: Full Body Funcional',
+          exercises: [
+            { name:'Agachamento goblet', series:'3×15', rest:'60s', note:'Glúteo + quadríceps' },
+            { name:'Avanço alternado com halteres', series:'3×10/lado', rest:'60s', note:'Estabilidade de quadril' },
+            { name:'Ponte de glúteos', series:'3×15', rest:'45s', note:'Ativação glúteo médio e máximo' },
+            { name:'Abdução de quadril lado com elástico', series:'3×20', rest:'45s', note:'Prevenção de IT band' },
+            { name:'Elevação de panturrilha unilateral', series:'3×12/lado', rest:'45s', note:'' },
+            { name:'Prancha frontal + lateral', series:'3×30s cada', rest:'30s', note:'' },
+            { name:'Superman / extensão de coluna', series:'3×15', rest:'45s', note:'Lombar' },
+          ]
+        },
+        {
+          day: 'Quinta — Corrida: Intervalado',
+          exercises: [
+            { name:'Aquecimento 10min', series:'trotinho', rest:'—', note:'' },
+            { name:'4×3min forte / 2min leve', series:'4 ciclos', rest:'2min entre', note:'Zona 4 nas partes fortes' },
+            { name:'Desaquecimento', series:'5min', rest:'—', note:'' },
+          ]
+        },
+        {
+          day: 'Sábado — Corrida: Long run',
+          exercises: [
+            { name:'Aquecimento caminhada', series:'5min', rest:'—', note:'' },
+            { name:'Long run pace fácil', series:'35–45min', rest:'—', note:'O mais lento da semana · foco em tempo de pé' },
+            { name:'Drills pós-corrida', series:'5min', rest:'—', note:'High knees, butt kicks, leg swings' },
+            { name:'Alongamento completo', series:'10min', rest:'—', note:'Foco em quadril' },
+          ]
+        },
+      ],
+      nutrition: { kcal:'2100–2500', prot:'120–145g', cho:'250–290g', fat:'55–70g', note:'Long run acima de 40min: consume carboidrato antes (banana, pão + mel). Hidratação: 500ml nas 2h pré-corrida.' },
+      tip: 'A regra de 10%: aumente o volume semanal de corrida no máximo 10% por semana. Corredores iniciantes se lesionam mais pelo excesso de quilometragem do que por qualquer outro fator.'
+    },
+    int: {
+      title: 'Foco em Corrida — Intermediário',
+      subtitle: '6 sessões por semana · Desenvolvimento de pace e resistência',
+      gymDays: 2, runDays: 4,
+      week: [
+        { type:'run',  name:'Corrida',  detail:'Fácil 40min', intensity:1 },
+        { type:'gym',  name:'Academia', detail:'Força inferiores', intensity:2 },
+        { type:'run',  name:'Corrida',  detail:'Intervalado 40min', intensity:3 },
+        { type:'light',name:'Ativo leve',detail:'Mobilidade/core', intensity:1 },
+        { type:'run',  name:'Corrida',  detail:'Tempo run 35min', intensity:3 },
+        { type:'gym',  name:'Academia', detail:'Upper + core', intensity:2 },
+        { type:'run',  name:'Corrida',  detail:'Long run 60–80min', intensity:2 },
+      ],
+      workouts: [
+        {
+          day: 'Segunda — Corrida: Fácil',
+          exercises: [
+            { name:'Corrida leve', series:'35–40min', rest:'—', note:'Zona 2 · FC máx ~65–70%' },
+            { name:'Strides', series:'4×20s', rest:'60s', note:'Aceleração suave ao final' },
+          ]
+        },
+        {
+          day: 'Terça — Academia: Força Inferiores',
+          exercises: [
+            { name:'Agachamento búlgaro', series:'4×8/lado', rest:'90s', note:'Força unilateral — essencial para corredores' },
+            { name:'Stiff halteres', series:'4×10', rest:'90s', note:'Isquiotibial excêntrico' },
+            { name:'Nordic curl (excêntrico)', series:'3×6', rest:'120s', note:'Proteção de isquiotibial — difícil mas eficaz' },
+            { name:'Elevação unilateral de panturrilha', series:'4×15/lado', rest:'60s', note:'Prevenção tendinopatia aquiliana' },
+            { name:'Monster walk com elástico', series:'3×15/lado', rest:'45s', note:'Glúteo médio' },
+            { name:'Dead bug', series:'3×10/lado', rest:'45s', note:'' },
+          ]
+        },
+        {
+          day: 'Quarta — Corrida: Intervalado',
+          exercises: [
+            { name:'Aquecimento 10–12min', series:'trotinho', rest:'—', note:'Drills dinâmicos' },
+            { name:'8×400m no ritmo de 5km', series:'8 rep', rest:'90s entre', note:'Esforço alto mas controlado' },
+            { name:'Desaquecimento 5min', series:' ', rest:'—', note:'' },
+          ]
+        },
+        {
+          day: 'Quinta — Ativo: Mobilidade + Core',
+          exercises: [
+            { name:'90/90 stretch quadril', series:'3min/lado', rest:'—', note:'' },
+            { name:'World greatest stretch', series:'5/lado', rest:'—', note:'' },
+            { name:'Prancha com elevação de braço', series:'3×10/lado', rest:'—', note:'' },
+            { name:'Side plank com rotação', series:'3×10/lado', rest:'—', note:'' },
+            { name:'Foam roller completo', series:'10min', rest:'—', note:'' },
+          ]
+        },
+        {
+          day: 'Sexta — Corrida: Tempo run',
+          exercises: [
+            { name:'Aquecimento leve 10min', series:' ', rest:'—', note:'' },
+            { name:'Tempo run', series:'20–25min contínuos', rest:'—', note:'Limiar · ritmo de meia maratona ou mais forte' },
+            { name:'Trote resfriamento', series:'5–8min', rest:'—', note:'' },
+          ]
+        },
+        {
+          day: 'Sábado — Academia: Upper + Core',
+          exercises: [
+            { name:'Remada curvada halteres', series:'3×12', rest:'75s', note:'Postura de corrida' },
+            { name:'Desenvolvimento com halteres', series:'3×12', rest:'75s', note:'' },
+            { name:'Rosca + tríceps corda superset', series:'3×12 cada', rest:'60s', note:'' },
+            { name:'Rotação com cabo', series:'3×15/lado', rest:'45s', note:'Core anti-rotação' },
+            { name:'Prancha lateral', series:'3×40s/lado', rest:'30s', note:'' },
+          ]
+        },
+        {
+          day: 'Domingo — Corrida: Long run',
+          exercises: [
+            { name:'Aquecimento caminhada', series:'5min', rest:'—', note:'' },
+            { name:'Long run', series:'55–70min', rest:'—', note:'80/20: 80% em Zona 2, 20% em Zona 3' },
+            { name:'Protocolo de recuperação', series:'15min', rest:'—', note:'Foam roller + gelo em pontos críticos' },
+          ]
+        },
+      ],
+      nutrition: { kcal:'2600–3000', prot:'150–170g', cho:'320–370g', fat:'60–75g', note:'Long run >60min: gel a cada 45min. Janela pós-corrida (<30min): proteína + carboidrato. Sódio nos dias de calor intenso.' },
+      tip: 'Aplique a regra 80/20: 80% das corridas devem ser fáceis (Zona 2) e apenas 20% intensas. Corredores intermediários frequentemente treinam muito intenso e pouco fácil — isso limita o progresso.'
+    },
+    adv: {
+      title: 'Foco em Corrida — Avançado',
+      subtitle: '7 sessões por semana · Periodização para performance',
+      gymDays: 2, runDays: 5,
+      week: [
+        { type:'run',  name:'Corrida',  detail:'Fácil 50min', intensity:1 },
+        { type:'run',  name:'Corrida',  detail:'Intervalado 50min', intensity:3 },
+        { type:'gym',  name:'Academia', detail:'Força pernas + core', intensity:2 },
+        { type:'run',  name:'Corrida',  detail:'Fácil 40min', intensity:1 },
+        { type:'run',  name:'Corrida',  detail:'Tempo/limiar 40min', intensity:3 },
+        { type:'run',  name:'Corrida',  detail:'Long run 80–100min', intensity:2 },
+        { type:'gym',  name:'Academia', detail:'Upper + mobilidade', intensity:1 },
+      ],
+      workouts: [
+        {
+          day: 'Segunda — Corrida: Fácil',
+          exercises: [
+            { name:'Corrida aeróbica leve', series:'45–50min', rest:'—', note:'Zona 1–2 · recuperação após semana anterior' },
+            { name:'Strides', series:'6×20s', rest:'60s', note:'Ao final · ativação neuromuscular' },
+          ]
+        },
+        {
+          day: 'Terça — Corrida: Intervalado VO2max',
+          exercises: [
+            { name:'Aquecimento progressivo', series:'12–15min', rest:'—', note:'Inclui drills e strides de ativação' },
+            { name:'5×1000m no ritmo de 5km', series:'5 rep', rest:'3min entre', note:'VO2max · muito difícil mas não máximo' },
+            { name:'Alternativa: 10×400m', series:'10 rep', rest:'90s entre', note:'Depende do período de preparação' },
+            { name:'Desaquecimento', series:'10min', rest:'—', note:'' },
+          ]
+        },
+        {
+          day: 'Quarta — Academia: Força Pernas + Core',
+          exercises: [
+            { name:'Agachamento búlgaro (excêntrico lento)', series:'4×6/lado', rest:'120s', note:'5s descida · máxima tensão' },
+            { name:'Nordic curl', series:'4×5', rest:'120s', note:'Principal exercício preventivo' },
+            { name:'Hip thrust barra', series:'4×10', rest:'90s', note:'' },
+            { name:'Panturrilha unilateral com carga', series:'4×15/lado', rest:'75s', note:'Aquiliana' },
+            { name:'Copenhagen plank', series:'3×20s/lado', rest:'60s', note:'Adutores / estabilidade pélvica' },
+            { name:'Pallof press progressão', series:'3×12/lado', rest:'45s', note:'Anti-rotação' },
+          ]
+        },
+        {
+          day: 'Quinta — Corrida: Fácil / Recuperação',
+          exercises: [
+            { name:'Corrida muito leve', series:'35–40min', rest:'—', note:'Zona 1 · frequência baixa, passos curtos' },
+          ]
+        },
+        {
+          day: 'Sexta — Corrida: Tempo / Limiar',
+          exercises: [
+            { name:'Aquecimento 12min', series:' ', rest:'—', note:'' },
+            { name:'Tempo run contínuo', series:'25–30min', rest:'—', note:'Ritmo de meia maratona · RPE 7/10' },
+            { name:'Desaquecimento 8min', series:' ', rest:'—', note:'' },
+          ]
+        },
+        {
+          day: 'Sábado — Corrida: Long run',
+          exercises: [
+            { name:'Aquecimento caminhada', series:'5min', rest:'—', note:'' },
+            { name:'Long run progressivo', series:'75–95min', rest:'—', note:'Começa Zona 2 · últimos 15–20min em Zona 3' },
+            { name:'Strides pós-long run', series:'4×20s', rest:'60s', note:'Econimia de corrida' },
+            { name:'Imersão em água fria (se disponível)', series:'10–12min', rest:'—', note:'ou gelo em pontos críticos' },
+          ]
+        },
+        {
+          day: 'Domingo — Academia: Upper + Mobilidade',
+          exercises: [
+            { name:'Remada máquina', series:'3×15', rest:'60s', note:'Baixa intensidade · postura' },
+            { name:'Face pull + elevação lateral', series:'3×15 cada', rest:'45s', note:'Superset' },
+            { name:'Protocolo de mobilidade completo', series:'20min', rest:'—', note:'90/90, pigeon, couch stretch, thoracic' },
+            { name:'Respiração diafragmática', series:'5min', rest:'—', note:'Recuperação do SNC' },
+          ]
+        },
+      ],
+      nutrition: { kcal:'3000–3600', prot:'165–185g', cho:'390–460g', fat:'65–85g', note:'Long run: gel a cada 35–40min. Dias de intervalado e tempo run: CHO elevado. Domingo (musculação leve): proteína alta, CHO moderado.' },
+      tip: 'Em nível avançado, a periodização importa. A cada 3–4 semanas faça uma semana de deload (reduza volume 30–40%). Ignorar isso é a causa número 1 de overtraining em corredores.'
+    }
+  }
+};
+
+let currentGoal = 'balanced';
+let currentLevel = 'beg';
+
+function intensityBars(val) {
+  let html = '<div class="intensity-bar">';
+  for (let i=1;i<=3;i++) {
+    const on = i <= val;
+    const cls = on ? (val===3?'ibar-on-high':val===2?'ibar-on-mid':'ibar-on-low') : 'ibar-off';
+    html += `<div class="ibar ${cls}"></div>`;
+  }
+  html += '</div>';
+  return html;
+}
+
+function render() {
+  const plan = PLANS[currentGoal][currentLevel];
+  const goalColors = { balanced: '#3C3489', strength: '#D85A30', running: '#0F6E56' };
+  const gc = goalColors[currentGoal];
+
+  // Build week grid
+  let weekHtml = '<div class="week-grid">';
+  plan.week.forEach((d, i) => {
+    const iClass = `icon-${d.type}`;
+    const nClass = `${d.type}-name`;
+    weekHtml += `
+      <div class="day-col">
+        <div class="day-header">${DAYS[i]}</div>
+        <div class="day-body">
+          <div class="day-type-icon ${iClass}">${ICONS[d.type]}</div>
+          <div class="day-type-name ${nClass}">${d.name}</div>
+          <div class="day-detail">${d.detail}</div>
+          ${intensityBars(d.intensity)}
+        </div>
+      </div>`;
+  });
+  weekHtml += '</div>';
+
+  // Build workouts
+  let workoutsHtml = '';
+  plan.workouts.forEach(block => {
+    workoutsHtml += `
+      <div class="workout-block">
+        <div class="block-day-label">${block.day}</div>
+        <table class="ex-table">
+          <thead><tr>
+            <th style="width:40%">Exercício</th>
+            <th style="width:18%">Séries × Reps</th>
+            <th style="width:12%">Descanso</th>
+            <th>Observação</th>
+          </tr></thead>
+          <tbody>`;
+    block.exercises.forEach(ex => {
+      workoutsHtml += `
+        <tr>
+          <td>${ex.name}</td>
+          <td class="series-cell">${ex.series}</td>
+          <td class="series-cell">${ex.rest}</td>
+          <td class="note-cell">${ex.note || '—'}</td>
+        </tr>`;
+    });
+    workoutsHtml += '</tbody></table></div>';
+  });
+
+  const n = plan.nutrition;
+  const nutri = `
+    <div class="nutri-grid">
+      <div class="nutri-card">
+        <div class="nutri-label">Calorias estimadas</div>
+        <div class="nutri-val" style="font-size:16px;margin-top:4px">${n.kcal}</div>
+        <div class="nutri-unit">kcal/dia</div>
+      </div>
+      <div class="nutri-card">
+        <div class="nutri-label">Proteína</div>
+        <div class="nutri-val">${n.prot}</div>
+        <div class="nutri-unit">por dia</div>
+      </div>
+      <div class="nutri-card">
+        <div class="nutri-label">Carboidrato</div>
+        <div class="nutri-val">${n.cho}</div>
+        <div class="nutri-unit">por dia</div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#6B6B65;margin-top:12px;line-height:1.6">${n.note}</p>`;
+
+  document.getElementById('main-content').innerHTML = `
+    <div class="plan-header">
+      <div>
+        <div class="plan-title">${plan.title}</div>
+        <div class="plan-subtitle">${plan.subtitle}</div>
+      </div>
+      <div class="plan-badges">
+        <span class="tag tag-gym">🏋 ${plan.gymDays}× academia/sem</span>
+        <span class="tag tag-run">🏃 ${plan.runDays}× corrida/sem</span>
+        <span class="tag tag-days">📅 ${plan.gymDays + plan.runDays} treinos</span>
+      </div>
+    </div>
+
+    ${weekHtml}
+
+    <div class="sections">
+      <div class="section-card">
+        <div class="section-head">
+          <div class="section-icon" style="background:${gc}20">🗓</div>
+          <div>
+            <h2>Exercícios detalhados</h2>
+            <p>Todos os treinos da semana com séries, repetições e orientações</p>
+          </div>
+        </div>
+        <div class="section-body">${workoutsHtml}</div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-head">
+          <div class="section-icon" style="background:#E1F5EE">🥗</div>
+          <div>
+            <h2>Orientação nutricional</h2>
+            <p>Estimativas para manutenção de peso com treino regular</p>
+          </div>
+        </div>
+        <div class="section-body">${nutri}</div>
+      </div>
+    </div>
+
+    <div class="tip-box" style="margin-top:24px">
+      <span class="tip-icon">💡</span>
+      <span>${plan.tip}</span>
+    </div>`;
+}
+
+// Pills interaction
+document.querySelectorAll('[data-goal]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-goal]').forEach(b => b.className = 'pill');
+    btn.classList.add(`active-goal-${btn.dataset.goal}`);
+    currentGoal = btn.dataset.goal;
+    render();
+  });
+});
+document.querySelectorAll('[data-level]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-level]').forEach(b => b.className = 'pill');
+    btn.classList.add('active-level');
+    currentLevel = btn.dataset.level;
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>

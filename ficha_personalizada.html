@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha Personalizada</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --text: #1A1A18;
+  --muted: #6B6B65;
+  --border: #E2DED6;
+  --teal: #0F6E56;
+  --teal-light: #E1F5EE;
+  --teal-mid: #1D9E75;
+  --coral: #993C1D;
+  --coral-light: #FAECE7;
+  --coral-mid: #D85A30;
+  --purple: #3C3489;
+  --purple-light: #EEEDFE;
+  --purple-mid: #7F77DD;
+  --amber: #BA7517;
+  --amber-light: #FAEEDA;
+  --red: #A32D2D;
+  --red-light: #FCEBEB;
+  --red-border: #F09595;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:14px}
+
+/* COVER */
+.cover{background:var(--text);color:#F7F5F0;padding:52px 48px 44px;position:relative;overflow:hidden}
+.cover::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;border-radius:50%;border:50px solid rgba(255,255,255,.04)}
+.cover-eyebrow{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px}
+.cover h1{font-size:36px;font-weight:600;letter-spacing:-.025em;line-height:1.15;margin-bottom:10px}
+.cover h1 em{color:#9FE1CB;font-style:normal}
+.cover-sub{font-size:14px;color:rgba(255,255,255,.55);max-width:460px;line-height:1.7;margin-bottom:24px}
+.cover-tags{display:flex;gap:8px;flex-wrap:wrap}
+.ctag{font-size:11px;padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.7);font-family:'Space Mono',monospace;letter-spacing:.04em}
+.ctag-alert{border-color:#E24B4A;color:#F09595}
+
+.back-link { display: inline-flex; align-items: center; gap: 6px; color: rgba(255,255,255,.7); text-decoration: none; font-size: 13px; margin-bottom: 20px; transition: color .2s; position: relative; z-index: 10; }
+.back-link:hover { color: #fff; }
+
+/* ALERT */
+.alert-bar{background:var(--red-light);border-left:3px solid var(--red);padding:16px 20px;margin:0;display:flex;gap:14px;align-items:flex-start}
+.alert-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.alert-bar h3{font-size:13px;font-weight:600;color:var(--red);margin-bottom:4px}
+.alert-bar p{font-size:12px;color:#791F1F;line-height:1.6}
+
+/* NAV */
+.nav{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 48px;display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.04)}
+.nav-btn{font-size:12px;font-weight:500;padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.nav-btn:hover{color:var(--text);border-color:var(--text)}
+.nav-btn.active{background:var(--text);color:#fff;border-color:var(--text)}
+
+/* SECTIONS */
+.section{display:none;padding:40px 48px 64px}
+.section.visible{display:block}
+
+/* WEEK GRID */
+.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:28px 0}
+.day-col{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.day-h{font-family:'Space Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:.1em;text-align:center;padding:8px 4px 6px;border-bottom:1px solid var(--border);color:var(--muted)}
+.day-b{padding:10px 7px 12px;text-align:center}
+.day-ico{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:6px}
+.ico-run{background:var(--teal-light)}
+.ico-gym{background:var(--purple-light)}
+.ico-rest{background:#F1EFE8}
+.ico-mob{background:var(--amber-light)}
+.day-type{font-size:11px;font-weight:600;margin-bottom:3px}
+.tc-run{color:var(--teal)}
+.tc-gym{color:var(--purple)}
+.tc-rest{color:#5F5E5A}
+.tc-mob{color:var(--amber)}
+.day-det{font-size:10px;color:var(--muted);line-height:1.4}
+.ibar-row{display:flex;justify-content:center;gap:2px;margin-top:6px}
+.ibar{width:18px;height:3px;border-radius:2px}
+.on-hi{background:#D85A30}.on-md{background:#EF9F27}.on-lo{background:#639922}.off{background:#E2DED6}
+.scce-flag{font-size:9px;color:var(--red);font-weight:600;margin-top:4px;letter-spacing:.03em}
+
+/* SECTION TITLE */
+.sec-title{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
+.sec-sub{font-size:13px;color:var(--muted);margin-bottom:28px}
+
+/* PHASE TABS */
+.phase-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.ptab{font-size:12px;padding:6px 14px;border-radius:6px;border:1px solid var(--border);cursor:pointer;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;transition:all .15s}
+.ptab:hover{color:var(--text)}
+.ptab.active{background:var(--text);color:#fff;border-color:var(--text)}
+
+/* PHASE CONTENT */
+.phase-panel{display:none}
+.phase-panel.visible{display:block}
+
+/* WORKOUT CARD */
+.workout-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.wc-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.wc-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.wc-title{font-size:14px;font-weight:600}
+.wc-meta{font-size:11px;color:var(--muted);margin-top:1px}
+.wc-body{padding:16px 18px}
+.day-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:10px;margin-top:16px;display:flex;align-items:center;gap:8px}
+.day-label:first-child{margin-top:0}
+.day-label::after{content:'';flex:1;height:1px;background:var(--border)}
+table.ex{width:100%;border-collapse:collapse;font-size:12px}
+table.ex th{font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);text-align:left;padding:0 8px 8px 0;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);font-weight:400}
+table.ex td{padding:9px 8px 9px 0;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.45;color:var(--text)}
+table.ex tr:last-child td{border-bottom:none}
+table.ex td:first-child{font-weight:500}
+.note{color:var(--muted);font-size:11px}
+.scce-note{color:var(--red);font-size:11px;font-weight:500}
+.avoid-tag{display:inline-block;font-size:10px;background:var(--red-light);color:var(--red);padding:2px 8px;border-radius:3px;border:1px solid var(--red-border);margin-left:6px}
+.ok-tag{display:inline-block;font-size:10px;background:var(--teal-light);color:var(--teal);padding:2px 8px;border-radius:3px;border:1px solid #5DCAA5;margin-left:6px}
+
+/* PHASE BADGE */
+.phase-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:5px 12px;border-radius:20px;margin-bottom:16px;font-weight:500}
+.pb-base{background:var(--amber-light);color:var(--amber)}
+.pb-build{background:var(--purple-light);color:var(--purple)}
+.pb-peak{background:var(--teal-light);color:var(--teal)}
+
+/* TIP / INFO BOX */
+.tip{background:var(--amber-light);border:1px solid #FAC775;border-radius:8px;padding:14px 16px;font-size:12px;color:#633806;line-height:1.65;margin:16px 0;display:flex;gap:10px}
+.tip-icon{font-size:15px;flex-shrink:0;margin-top:1px}
+.info{background:var(--purple-light);border:1px solid #AFA9EC;border-radius:8px;padding:14px 16px;font-size:12px;color:var(--purple);line-height:1.65;margin:16px 0;display:flex;gap:10px}
+.ok{background:var(--teal-light);border:1px solid #5DCAA5;border-radius:8px;padding:14px 16px;font-size:12px;color:var(--teal);line-height:1.65;margin:16px 0;display:flex;gap:10px}
+.danger{background:var(--red-light);border:1px solid var(--red-border);border-radius:8px;padding:14px 16px;font-size:12px;color:var(--red);line-height:1.65;margin:16px 0;display:flex;gap:10px}
+
+/* NUTRITION */
+.nutri-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.nc{background:#F7F5F0;border-radius:8px;padding:14px;border:1px solid var(--border)}
+.nc-label{font-size:10px;color:var(--muted);margin-bottom:4px;font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.06em}
+.nc-val{font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.nc-unit{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* SCCE SECTION */
+.scce-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px}
+.scce-head{padding:14px 18px;border-bottom:1px solid var(--border);background:var(--red-light);display:flex;align-items:center;gap:8px}
+.scce-head h3{font-size:14px;font-weight:600;color:var(--red)}
+.scce-body{padding:16px 18px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.list-item{display:flex;gap:8px;margin-bottom:8px;font-size:12px;line-height:1.5;align-items:flex-start}
+.li-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.dot-red{background:var(--red)}.dot-green{background:var(--teal)}.dot-amber{background:var(--amber)}
+
+/* SHAPE SECTION */
+.shape-periods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.sp-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.sp-ico{font-size:24px;margin-bottom:8px}
+.sp-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.sp-sub{font-size:11px;color:var(--muted);line-height:1.5}
+.macro-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px}
+.macro-bar-bg{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.macro-bar{height:100%;border-radius:3px}
+
+@media(max-width:760px){
+  .cover,.nav,.section{padding-left:20px;padding-right:20px}
+  .week-grid{grid-template-columns:repeat(4,1fr)}
+  .nutri-grid{grid-template-columns:repeat(2,1fr)}
+  .grid-2{grid-template-columns:1fr}
+  .shape-periods{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <a href="index.html" class="back-link">← Voltar para Home</a>
+  <div class="cover-eyebrow">Ficha personalizada · 2025</div>
+  <h1>Corrida <em>mais forte</em><br>+ shape atlético cheio</h1>
+  <p class="cover-sub">Programa estruturado em 3 fases com adaptações específicas para Síndrome Compartimental Crônica por Exercício (SCCE). <strong style="color:#F09595">Aguarda liberação médica para corrida.</strong></p>
+  <div class="cover-tags">
+    <span class="ctag">🏃 Corrida · performance</span>
+    <span class="ctag">💪 Shape atlético · massa</span>
+    <span class="ctag ctag-alert">⚠ SCCE · protocolo adaptado</span>
+  </div>
+</div>
+
+<div class="alert-bar">
+  <span class="alert-icon">⚠️</span>
+  <div>
+    <h3>Liberação médica obrigatória antes de retomar corrida</h3>
+    <p>Perda de movimento e sensibilidade no pé indica comprometimento do nervo fibular — não retome corrida sem avaliação de ortopedista ou médico do esporte. Este programa começa com fase de reabilitação e progressão gradual. A musculação pode iniciar imediatamente com as devidas restrições.</p>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showTab('visao')">Visão geral</button>
+  <button class="nav-btn" onclick="showTab('fase1')">Fase 1 · Base</button>
+  <button class="nav-btn" onclick="showTab('fase2')">Fase 2 · Construção</button>
+  <button class="nav-btn" onclick="showTab('fase3')">Fase 3 · Pico</button>
+  <button class="nav-btn" onclick="showTab('scce')">Protocolo SCCE</button>
+  <button class="nav-btn" onclick="showTab('nutri')">Nutrição</button>
+</div>
+
+<!-- VISÃO GERAL -->
+<div class="section visible" id="tab-visao">
+  <div class="sec-title">Como o programa funciona</div>
+  <div class="sec-sub">3 fases progressivas · 18 semanas totais · adaptado para SCCE</div>
+
+  <div class="shape-periods">
+    <div class="sp-card">
+      <div class="sp-ico">🌱</div>
+      <div class="sp-title">Fase 1 · Base</div>
+      <div class="sp-sub">Semanas 1–6<br>Reabilitar SCCE · Base aeróbica · Construir músculo</div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-ico">⚡</div>
+      <div class="sp-title">Fase 2 · Construção</div>
+      <div class="sp-sub">Semanas 7–12<br>Volume de corrida ↑ · Hipertrofia intensa · Shape</div>
+    </div>
+    <div class="sp-card">
+      <div class="sp-ico">🏆</div>
+      <div class="sp-title">Fase 3 · Pico</div>
+      <div class="sp-sub">Semanas 13–18<br>Performance na corrida · Manutenção de massa</div>
+    </div>
+  </div>
+
+  <div class="tip"><span class="tip-icon">💡</span><span>O segredo deste programa é que as duas metas são compatíveis em fases distintas — você não precisa sacrificar uma pela outra. Nas fases 1 e 2 o foco é massa + base aeróbica. Na fase 3, a corrida lidera e a academia mantém o shape construído.</span></div>
+
+  <div style="margin-top:28px">
+    <div class="sec-title" style="font-size:18px">Grade semanal · Fase 1 (atual)</div>
+    <div class="sec-sub" style="margin-bottom:0">Corrida apenas caminhada/bicicleta ergométrica até liberação médica</div>
+
+    <div class="week-grid">
+      <div class="day-col">
+        <div class="day-h">Seg</div>
+        <div class="day-b">
+          <div class="day-ico ico-gym">🏋</div>
+          <div class="day-type tc-gym">Academia</div>
+          <div class="day-det">Superiores hipertrofia</div>
+          <div class="ibar-row"><div class="ibar on-md"></div><div class="ibar on-md"></div><div class="ibar off"></div></div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-h">Ter</div>
+        <div class="day-b">
+          <div class="day-ico ico-run" style="background:#E6F1FB">🚴</div>
+          <div class="day-type" style="color:#185FA5">Bike / Walk</div>
+          <div class="day-det">30–40min zona 2</div>
+          <div class="ibar-row"><div class="ibar on-lo"></div><div class="ibar off"></div><div class="ibar off"></div></div>
+          <div class="scce-flag">sem impacto</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-h">Qua</div>
+        <div class="day-b">
+          <div class="day-ico ico-gym">🏋</div>
+          <div class="day-type tc-gym">Academia</div>
+          <div class="day-det">Inferiores — sem panturrilha pesada</div>
+          <div class="ibar-row"><div class="ibar on-md"></div><div class="ibar on-md"></div><div class="ibar off"></div></div>
+          <div class="scce-flag">adaptado SCCE</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-h">Qui</div>
+        <div class="day-b">
+          <div class="day-ico ico-mob">🧘</div>
+          <div class="day-type tc-mob">Mobilidade</div>
+          <div class="day-det">Reabilitação + foam roller</div>
+          <div class="ibar-row"><div class="ibar on-lo"></div><div class="ibar off"></div><div class="ibar off"></div></div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-h">Sex</div>
+        <div class="day-b">
+          <div class="day-ico ico-gym">🏋</div>
+          <div class="day-type tc-gym">Academia</div>
+          <div class="day-det">Full body + core</div>
+          <div class="ibar-row"><div class="ibar on-md"></div><div class="ibar on-md"></div><div class="ibar off"></div></div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-h">Sáb</div>
+        <div class="day-b">
+          <div class="day-ico ico-run" style="background:#E6F1FB">🚴</div>
+          <div class="day-type" style="color:#185FA5">Bike / Walk</div>
+          <div class="day-det">40–50min leve</div>
+          <div class="ibar-row"><div class="ibar on-lo"></div><div class="ibar on-lo"></div><div class="ibar off"></div></div>
+          <div class="scce-flag">sem impacto</div>
+        </div>
+      </div>
+      <div class="day-col">
+        <div class="day-h">Dom</div>
+        <div class="day-b">
+          <div class="day-ico ico-rest">😴</div>
+          <div class="day-type tc-rest">Descanso</div>
+          <div class="day-det">Recuperação total</div>
+          <div class="ibar-row"><div class="ibar off"></div><div class="ibar off"></div><div class="ibar off"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FASE 1 -->
+<div class="section" id="tab-fase1">
+  <span class="phase-badge pb-base">🌱 Fase 1 · Semanas 1–6 · Base + Reabilitação</span>
+
+  <div class="danger"><span>⚠️</span><span>Corrida convencional <strong>suspensa</strong> nesta fase. Cardio via bicicleta ergométrica ou caminhada plana (sem inclinação excessiva). Retomada da corrida só após liberação médica e ausência de sintomas por pelo menos 2 semanas.</span></div>
+
+  <div class="workout-card">
+    <div class="wc-head">
+      <div class="wc-ico" style="background:var(--purple-light)">🏋</div>
+      <div>
+        <div class="wc-title">Segunda · Academia — Superiores (Hipertrofia)</div>
+        <div class="wc-meta">Foco em peito, costas, ombro · base de massa na parte superior</div>
+      </div>
+    </div>
+    <div class="wc-body">
+      <table class="ex">
+        <thead><tr><th style="width:38%">Exercício</th><th style="width:18%">Séries × Reps</th><th style="width:12%">Descanso</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td>Supino inclinado com halteres</td><td>4×10–12</td><td>75s</td><td class="note">Descida controlada 3s · foco peito superior</td></tr>
+          <tr><td>Remada curvada com barra</td><td>4×10</td><td>75s</td><td class="note">Puxar cotovelo para trás, não para cima</td></tr>
+          <tr><td>Desenvolvimento Arnold</td><td>3×12</td><td>60s</td><td class="note">Rotação do punho no movimento completo</td></tr>
+          <tr><td>Crucifixo inclinado</td><td>3×14</td><td>60s</td><td class="note">Amplitude total · pump</td></tr>
+          <tr><td>Pulldown frente (pegada neutra)</td><td>3×12</td><td>60s</td><td class="note">Puxar até queixo</td></tr>
+          <tr><td>Elevação lateral com halteres</td><td>4×16</td><td>45s</td><td class="note">Carga leve, volume alto</td></tr>
+          <tr><td>Rosca direta + tríceps corda</td><td>3×12 cada</td><td>60s</td><td class="note">Superset · sem descanso entre</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head">
+      <div class="wc-ico" style="background:#E6F1FB">🚴</div>
+      <div>
+        <div class="wc-title">Terça · Cardio sem impacto</div>
+        <div class="wc-meta">Bicicleta ergométrica ou caminhada plana · substituição à corrida</div>
+      </div>
+    </div>
+    <div class="wc-body">
+      <div class="ok"><span>✅</span><span>Bicicleta ergométrica é o substituto ideal — mantém o sistema cardiovascular e não comprime os compartimentos da perna. Selim regulado para joelho levemente flexionado no ponto mais baixo.</span></div>
+      <table class="ex">
+        <thead><tr><th>Atividade</th><th>Duração</th><th>Intensidade</th><th>Obs</th></tr></thead>
+        <tbody>
+          <tr><td>Aquecimento bicicleta leve</td><td>5min</td><td>Zona 1</td><td class="note">Cadência livre</td></tr>
+          <tr><td>Bicicleta aeróbica</td><td>25–35min</td><td>Zona 2</td><td class="note">FC ~65–72% máx · consegue conversar</td></tr>
+          <tr><td>Resfriamento</td><td>5min</td><td>Zona 1</td><td class="note">Diminuir gradualmente</td></tr>
+          <tr><td>Exercícios de mobilidade tibial</td><td>10min</td><td>—</td><td class="scce-note">Ver protocolo SCCE</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head">
+      <div class="wc-ico" style="background:var(--purple-light)">🏋</div>
+      <div>
+        <div class="wc-title">Quarta · Academia — Inferiores (Adaptado SCCE)</div>
+        <div class="wc-meta">Glúteo, quadríceps e isquiotibial · evitar sobrecarga em tibial e fibulares</div>
+      </div>
+    </div>
+    <div class="wc-body">
+      <div class="danger"><span>⚠️</span><span><strong>Evitar:</strong> Elevação de panturrilha pesada, exercícios com pé em flexão plantar forçada, qualquer exercício que cause formigamento ou perda de sensibilidade. Pare imediatamente se sentir os sintomas da SCCE.</span></div>
+      <table class="ex">
+        <thead><tr><th style="width:38%">Exercício</th><th>Séries × Reps</th><th>Descanso</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td>Agachamento goblet <span class="ok-tag">seguro</span></td><td>4×12</td><td>75s</td><td class="note">Haltere no peito · joelhos sobre pés</td></tr>
+          <tr><td>Hip thrust com barra <span class="ok-tag">seguro</span></td><td>4×12</td><td>75s</td><td class="note">Glúteo máximo · principal músculo do corredor</td></tr>
+          <tr><td>Leg press 45° (amplitude média) <span class="ok-tag">seguro</span></td><td>3×14</td><td>60s</td><td class="note">Não descer além de 90° · evitar sobrecarga tibial</td></tr>
+          <tr><td>Stiff com halteres <span class="ok-tag">seguro</span></td><td>4×12</td><td>75s</td><td class="note">Isquiotibial · cadeia posterior</td></tr>
+          <tr><td>Abdução quadril na máquina <span class="ok-tag">seguro</span></td><td>3×20</td><td>45s</td><td class="note">Glúteo médio · estabilidade pélvica</td></tr>
+          <tr><td>Panturrilha leve no leg press <span class="avoid-tag">cauteloso</span></td><td>2×20</td><td>45s</td><td class="scce-note">Apenas se sem sintomas · carga mínima</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head">
+      <div class="wc-ico" style="background:var(--amber-light)">🧘</div>
+      <div>
+        <div class="wc-title">Quinta · Mobilidade + Reabilitação SCCE</div>
+        <div class="wc-meta">Sessão de recuperação ativa · protocolo específico para SCCE</div>
+      </div>
+    </div>
+    <div class="wc-body">
+      <table class="ex">
+        <thead><tr><th>Exercício / Técnica</th><th>Duração</th><th>Objetivo</th></tr></thead>
+        <tbody>
+          <tr><td>Foam roller tibial anterior (leve)</td><td>3×60s/lado</td><td class="note">Não pressionar pontos de dor forte</td></tr>
+          <tr><td>Mobilização tornozelo (círculos)</td><td>3×30s/lado</td><td class="note">Amplitude sem carga</td></tr>
+          <tr><td>Alongamento tibial (joelho dobrado)</td><td>3×45s/lado</td><td class="note">Sentado, pé dobrado para baixo levemente</td></tr>
+          <tr><td>Mobilidade de quadril 90/90</td><td>5min total</td><td class="note">Estabilidade pélvica</td></tr>
+          <tr><td>World greatest stretch</td><td>5×/lado</td><td class="note">Cadeia posterior completa</td></tr>
+          <tr><td>Respiração diafragmática deitado</td><td>5min</td><td class="note">Redução do SNC · recuperação</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head">
+      <div class="wc-ico" style="background:var(--purple-light)">🏋</div>
+      <div>
+        <div class="wc-title">Sexta · Academia — Full body + Core</div>
+        <div class="wc-meta">Sessão de volume · shape geral + core funcional para corrida</div>
+      </div>
+    </div>
+    <div class="wc-body">
+      <table class="ex">
+        <thead><tr><th style="width:38%">Exercício</th><th>Séries × Reps</th><th>Descanso</th><th>Obs</th></tr></thead>
+        <tbody>
+          <tr><td>Supino reto com barra</td><td>4×8–10</td><td>90s</td><td class="note">Carga progressiva semana a semana</td></tr>
+          <tr><td>Agachamento búlgaro</td><td>4×10/lado</td><td>90s</td><td class="note">Controle total da descida · glúteo + coxa</td></tr>
+          <tr><td>Barra fixa (ou pulldown)</td><td>4×8</td><td>90s</td><td class="note">Costas largas = shape atlético</td></tr>
+          <tr><td>Rosca martelo</td><td>3×12</td><td>60s</td><td class="note">Bíceps + braquial</td></tr>
+          <tr><td>Prancha frontal com extensão de braço</td><td>3×10/lado</td><td>45s</td><td class="note">Core anti-extensão</td></tr>
+          <tr><td>Pallof press</td><td>3×12/lado</td><td>45s</td><td class="note">Anti-rotação · essencial para corrida</td></tr>
+          <tr><td>Dead bug</td><td>3×10/lado</td><td>45s</td><td class="note">Estabilização lombar</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head">
+      <div class="wc-ico" style="background:#E6F1FB">🚴</div>
+      <div>
+        <div class="wc-title">Sábado · Cardio aeróbico longo sem impacto</div>
+        <div class="wc-meta">Bicicleta ou caminhada · base cardiovascular</div>
+      </div>
+    </div>
+    <div class="wc-body">
+      <table class="ex">
+        <thead><tr><th>Atividade</th><th>Duração</th><th>Intensidade</th></tr></thead>
+        <tbody>
+          <tr><td>Bicicleta ergométrica ou caminhada</td><td>45–55min</td><td class="note">Zona 2 · substituto do long run</td></tr>
+          <tr><td>Protocolo de mobilidade pós</td><td>10min</td><td class="note">Foco nos compartimentos da perna</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- FASE 2 -->
+<div class="section" id="tab-fase2">
+  <span class="phase-badge pb-build">⚡ Fase 2 · Semanas 7–12 · Construção</span>
+
+  <div class="info"><span>ℹ️</span><span>A corrida retorna nesta fase — <strong>mas somente com liberação médica e ausência de sintomas por 2+ semanas.</strong> A progressão começa com corrida em superfície macia (grama, saibro) com volume muito baixo e aumenta 10% por semana. Se os sintomas voltarem, volta imediatamente ao protocolo de Fase 1.</span></div>
+
+  <div class="week-grid" style="margin-top:20px">
+    <div class="day-col"><div class="day-h">Seg</div><div class="day-b"><div class="day-ico ico-gym">🏋</div><div class="day-type tc-gym">Puxar</div><div class="day-det">Costas + bíceps</div><div class="ibar-row"><div class="ibar on-md"></div><div class="ibar on-md"></div><div class="ibar on-md"></div></div></div></div>
+    <div class="day-col"><div class="day-h">Ter</div><div class="day-b"><div class="day-ico ico-run">🏃</div><div class="day-type tc-run">Corrida</div><div class="day-det">Fácil 25–35min</div><div class="ibar-row"><div class="ibar on-lo"></div><div class="ibar off"></div><div class="ibar off"></div></div><div class="scce-flag">superfície macia</div></div></div>
+    <div class="day-col"><div class="day-h">Qua</div><div class="day-b"><div class="day-ico ico-gym">🏋</div><div class="day-type tc-gym">Empurrar</div><div class="day-det">Peito + tríceps + ombro</div><div class="ibar-row"><div class="ibar on-md"></div><div class="ibar on-md"></div><div class="ibar on-md"></div></div></div></div>
+    <div class="day-col"><div class="day-h">Qui</div><div class="day-b"><div class="day-ico ico-mob">🧘</div><div class="day-type tc-mob">Mobilidade</div><div class="day-det">Protocolo SCCE</div><div class="ibar-row"><div class="ibar on-lo"></div><div class="ibar off"></div><div class="ibar off"></div></div></div></div>
+    <div class="day-col"><div class="day-h">Sex</div><div class="day-b"><div class="day-ico ico-gym">🏋</div><div class="day-type tc-gym">Pernas</div><div class="day-det">Glúteo + quadríceps</div><div class="ibar-row"><div class="ibar on-hi"></div><div class="ibar on-hi"></div><div class="ibar off"></div></div></div></div>
+    <div class="day-col"><div class="day-h">Sáb</div><div class="day-b"><div class="day-ico ico-run">🏃</div><div class="day-type tc-run">Long run</div><div class="day-det">40–55min</div><div class="ibar-row"><div class="ibar on-md"></div><div class="ibar on-md"></div><div class="ibar off"></div></div><div class="scce-flag">superfície macia</div></div></div>
+    <div class="day-col"><div class="day-h">Dom</div><div class="day-b"><div class="day-ico ico-rest">😴</div><div class="day-type tc-rest">Descanso</div><div class="day-det">Recuperação total</div><div class="ibar-row"><div class="ibar off"></div><div class="ibar off"></div><div class="ibar off"></div></div></div></div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head"><div class="wc-ico" style="background:var(--purple-light)">🏋</div><div><div class="wc-title">Segunda · Puxar — Costas + Bíceps (volume)</div><div class="wc-meta">Sessão de hipertrofia máxima para costas largas e braços</div></div></div>
+    <div class="wc-body">
+      <table class="ex">
+        <thead><tr><th style="width:38%">Exercício</th><th>Séries × Reps</th><th>Descanso</th><th>Obs</th></tr></thead>
+        <tbody>
+          <tr><td>Barra fixa lastrada</td><td>5×6–8</td><td>120s</td><td class="note">Principal · adicionar carga todo ciclo</td></tr>
+          <tr><td>Remada Pendlay</td><td>4×8</td><td>90s</td><td class="note">Explosiva na subida</td></tr>
+          <tr><td>Pulldown grip estreito</td><td>4×12</td><td>60s</td><td class="note">Abdução de escápula no topo</td></tr>
+          <tr><td>Serrote unilateral</td><td>3×12/lado</td><td>60s</td><td class="note">Amplitude máxima</td></tr>
+          <tr><td>Rosca direta EZ + rosca martelo</td><td>3×10+10</td><td>60s</td><td class="note">Dropset · bíceps completo</td></tr>
+          <tr><td>Face pull</td><td>3×18</td><td>45s</td><td class="note">Saúde do manguito rotador</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head"><div class="wc-ico" style="background:var(--teal-light)">🏃</div><div><div class="wc-title">Terça · Corrida fácil + protocolo SCCE</div><div class="wc-meta">Zona 2 · superfície macia · monitorar sintomas a cada km</div></div></div>
+    <div class="wc-body">
+      <div class="danger"><span>⚠️</span><span>Se sentir qualquer sintoma (formigamento, peso, perda de força no pé), pare imediatamente, caminhe de volta e registre o tempo de duração. Reduza volume na próxima sessão em 50% e comunique ao médico.</span></div>
+      <table class="ex">
+        <thead><tr><th>Atividade</th><th>Duração</th><th>Ritmo / FC</th></tr></thead>
+        <tbody>
+          <tr><td>Caminhada ativação</td><td>5min</td><td class="note">Preparar tibial</td></tr>
+          <tr><td>Corrida leve — semanas 7–9</td><td>20–30min</td><td class="note">Zona 2 · grama ou saibro</td></tr>
+          <tr><td>Corrida leve — semanas 10–12</td><td>30–40min</td><td class="note">+10% a cada semana</td></tr>
+          <tr><td>Caminhada resfriamento</td><td>5min</td><td class="note"></td></tr>
+          <tr><td>Exercícios tibial anterior (reabilitação)</td><td>10min</td><td class="note">Após corrida · ver protocolo SCCE</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head"><div class="wc-ico" style="background:var(--purple-light)">🏋</div><div><div class="wc-title">Quarta · Empurrar — Peito + Ombro + Tríceps</div><div class="wc-meta">Hipertrofia · shape de peito cheio e ombros largos</div></div></div>
+    <div class="wc-body">
+      <table class="ex">
+        <thead><tr><th style="width:38%">Exercício</th><th>Séries × Reps</th><th>Descanso</th><th>Obs</th></tr></thead>
+        <tbody>
+          <tr><td>Supino reto com barra</td><td>5×5 + 1×AMRAP</td><td>180s</td><td class="note">Progressão de carga semanal · anote o AMRAP</td></tr>
+          <tr><td>Supino inclinado halteres</td><td>4×12</td><td>75s</td><td class="note">Peito superior · volume</td></tr>
+          <tr><td>Desenvolvimento Arnold</td><td>4×12</td><td>75s</td><td class="note">Rotação completa</td></tr>
+          <tr><td>Elevação lateral (parciais)</td><td>5×20</td><td>45s</td><td class="note">Deltóide médio · volume alto</td></tr>
+          <tr><td>Mergulho no banco lastrado</td><td>3×12</td><td>60s</td><td class="note">Tríceps cabeça longa</td></tr>
+          <tr><td>Fly crossover baixo → alto</td><td>3×15</td><td>60s</td><td class="note">Porção inferior do peitoral</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head"><div class="wc-ico" style="background:var(--purple-light)">🏋</div><div><div class="wc-title">Sexta · Pernas — Glúteo + Quadríceps (força + volume)</div><div class="wc-meta">Adaptado SCCE · foco em glúteo e quadríceps, não em panturrilha</div></div></div>
+    <div class="wc-body">
+      <table class="ex">
+        <thead><tr><th style="width:38%">Exercício</th><th>Séries × Reps</th><th>Descanso</th><th>Obs</th></tr></thead>
+        <tbody>
+          <tr><td>Levantamento terra romeno <span class="ok-tag">seguro</span></td><td>4×8</td><td>120s</td><td class="note">Cadeia posterior completa</td></tr>
+          <tr><td>Agachamento búlgaro <span class="ok-tag">seguro</span></td><td>4×10/lado</td><td>90s</td><td class="note">Adicionar carga progressivamente</td></tr>
+          <tr><td>Hip thrust barra <span class="ok-tag">seguro</span></td><td>5×12</td><td>75s</td><td class="note">Principal exercício glúteo</td></tr>
+          <tr><td>Leg press (amplitude controlada) <span class="ok-tag">seguro</span></td><td>4×15</td><td>75s</td><td class="note">Não forçar flexão plantar máxima</td></tr>
+          <tr><td>Nordic curl <span class="ok-tag">seguro</span></td><td>4×6</td><td>120s</td><td class="note">Isquiotibial excêntrico · previne lesão</td></tr>
+          <tr><td>Abdução quadril <span class="ok-tag">seguro</span></td><td>3×20</td><td>45s</td><td class="note">Glúteo médio · estabilidade</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- FASE 3 -->
+<div class="section" id="tab-fase3">
+  <span class="phase-badge pb-peak">🏆 Fase 3 · Semanas 13–18 · Pico de performance</span>
+
+  <div class="ok"><span>✅</span><span>Nesta fase a corrida vira protagonista. A musculação passa para 3 dias e foca em <strong>manutenção de massa</strong> — volume reduzido, intensidade mantida. O sistema cardiovascular e a economia de corrida dominam o programa.</span></div>
+
+  <div class="week-grid" style="margin-top:20px">
+    <div class="day-col"><div class="day-h">Seg</div><div class="day-b"><div class="day-ico ico-run">🏃</div><div class="day-type tc-run">Corrida</div><div class="day-det">Fácil 45min</div><div class="ibar-row"><div class="ibar on-lo"></div><div class="ibar off"></div><div class="ibar off"></div></div></div></div>
+    <div class="day-col"><div class="day-h">Ter</div><div class="day-b"><div class="day-ico ico-gym">🏋</div><div class="day-type tc-gym">Upper</div><div class="day-det">Manutenção de massa</div><div class="ibar-row"><div class="ibar on-md"></div><div class="ibar on-md"></div><div class="ibar off"></div></div></div></div>
+    <div class="day-col"><div class="day-h">Qua</div><div class="day-b"><div class="day-ico ico-run">🏃</div><div class="day-type tc-run">Corrida</div><div class="day-det">Intervalado 45min</div><div class="ibar-row"><div class="ibar on-hi"></div><div class="ibar on-hi"></div><div class="ibar off"></div></div></div></div>
+    <div class="day-col"><div class="day-h">Qui</div><div class="day-b"><div class="day-ico ico-gym">🏋</div><div class="day-type tc-gym">Pernas</div><div class="day-det">Manutenção + core</div><div class="ibar-row"><div class="ibar on-md"></div><div class="ibar on-md"></div><div class="ibar off"></div></div></div></div>
+    <div class="day-col"><div class="day-h">Sex</div><div class="day-b"><div class="day-ico ico-run">🏃</div><div class="day-type tc-run">Corrida</div><div class="day-det">Tempo run 40min</div><div class="ibar-row"><div class="ibar on-hi"></div><div class="ibar on-hi"></div><div class="ibar off"></div></div></div></div>
+    <div class="day-col"><div class="day-h">Sáb</div><div class="day-b"><div class="day-ico ico-gym">🏋</div><div class="day-type tc-gym">Full body</div><div class="day-det">Volume leve</div><div class="ibar-row"><div class="ibar on-lo"></div><div class="ibar on-lo"></div><div class="ibar off"></div></div></div></div>
+    <div class="day-col"><div class="day-h">Dom</div><div class="day-b"><div class="day-ico ico-run">🏃</div><div class="day-type tc-run">Long run</div><div class="day-det">75–90min</div><div class="ibar-row"><div class="ibar on-md"></div><div class="ibar on-md"></div><div class="ibar off"></div></div></div></div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head"><div class="wc-ico" style="background:var(--teal-light)">🏃</div><div><div class="wc-title">Quarta · Intervalado VO2max</div><div class="wc-meta">Principal sessão de qualidade da semana</div></div></div>
+    <div class="wc-body">
+      <table class="ex">
+        <thead><tr><th>Atividade</th><th>Duração / Volume</th><th>Obs</th></tr></thead>
+        <tbody>
+          <tr><td>Aquecimento progressivo</td><td>12–15min</td><td class="note">Inclui drills e 2 strides</td></tr>
+          <tr><td>6×800m no ritmo de 5km</td><td>6 repetições</td><td class="note">3min de trote entre · VO2max</td></tr>
+          <tr><td>Alternativa: 10×400m</td><td>10 rep</td><td class="note">90s entre · mais velocidade</td></tr>
+          <tr><td>Desaquecimento</td><td>10min</td><td class="note">Trote bem leve</td></tr>
+          <tr><td>Protocolo SCCE pós-corrida</td><td>10min</td><td class="scce-note">Obrigatório · ver aba SCCE</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head"><div class="wc-ico" style="background:var(--teal-light)">🏃</div><div><div class="wc-title">Sexta · Tempo run (limiar)</div><div class="wc-meta">Velocidade sustentável · desenvolvimento de pace de prova</div></div></div>
+    <div class="wc-body">
+      <table class="ex">
+        <thead><tr><th>Atividade</th><th>Duração</th><th>Obs</th></tr></thead>
+        <tbody>
+          <tr><td>Aquecimento</td><td>10min leve</td><td class="note"></td></tr>
+          <tr><td>Tempo run contínuo</td><td>20–28min</td><td class="note">Ritmo de meia maratona · RPE 7/10 · "difícil mas sustentável"</td></tr>
+          <tr><td>Resfriamento</td><td>8min</td><td class="note"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head"><div class="wc-ico" style="background:var(--purple-light)">🏋</div><div><div class="wc-title">Terça e Quinta · Musculação manutenção</div><div class="wc-meta">Volume 30% menor que Fase 2 · intensidade mantida · preservar massa</div></div></div>
+    <div class="wc-body">
+      <div class="day-label">Terça · Upper body</div>
+      <table class="ex">
+        <thead><tr><th style="width:38%">Exercício</th><th>Séries × Reps</th><th>Descanso</th></tr></thead>
+        <tbody>
+          <tr><td>Supino reto com barra</td><td>3×6</td><td>120s</td></tr>
+          <tr><td>Barra fixa lastrada</td><td>3×6</td><td>120s</td></tr>
+          <tr><td>Desenvolvimento halteres</td><td>3×10</td><td>75s</td></tr>
+          <tr><td>Elevação lateral</td><td>3×15</td><td>45s</td></tr>
+          <tr><td>Rosca + tríceps superset</td><td>3×12 cada</td><td>60s</td></tr>
+        </tbody>
+      </table>
+      <div class="day-label" style="margin-top:20px">Quinta · Lower body + core</div>
+      <table class="ex">
+        <thead><tr><th style="width:38%">Exercício</th><th>Séries × Reps</th><th>Descanso</th></tr></thead>
+        <tbody>
+          <tr><td>Agachamento búlgaro</td><td>3×8/lado</td><td>90s</td></tr>
+          <tr><td>Hip thrust barra</td><td>4×10</td><td>75s</td></tr>
+          <tr><td>Nordic curl</td><td>3×5</td><td>120s</td></tr>
+          <tr><td>Prancha frontal + lateral + rotação</td><td>2×40s cada</td><td>30s</td></tr>
+          <tr><td>Dead bug</td><td>3×10/lado</td><td>45s</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SCCE -->
+<div class="section" id="tab-scce">
+  <div class="sec-title">Protocolo SCCE</div>
+  <div class="sec-sub">Síndrome Compartimental Crônica por Exercício · Tibial anterior e fibulares</div>
+
+  <div class="danger"><span>⚠️</span><span><strong>Importante:</strong> Este protocolo é complementar ao tratamento médico, não substitui. Vá ao ortopedista ou médico do esporte para confirmar o diagnóstico com medição de pressão intracompartimental. Nos casos com déficit neurológico (perda de movimento e sensibilidade), o tratamento cirúrgico (fasciotomia) pode ser necessário.</span></div>
+
+  <div class="scce-card">
+    <div class="scce-head"><h3>🚫 Evitar durante o programa (especialmente Fases 1 e 2)</h3></div>
+    <div class="scce-body">
+      <div class="grid-2">
+        <div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Corrida em asfalto ou superfície dura — usar grama ou saibro</span></div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Subidas longas — aumentam carga no tibial anterior</span></div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Sprints e acelerações bruscas na fase inicial</span></div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Elevação de panturrilha pesada com range completo</span></div>
+        </div>
+        <div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Calçado sem amortecimento adequado ou drop zero (inicialmente)</span></div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Treinar com dor ou formigamento ativo</span></div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Aumentar volume de corrida mais de 10% por semana</span></div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Meias compressivas durante a corrida (podem piorar a compressão)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scce-card">
+    <div class="scce-head" style="background:var(--teal-light);border-color:var(--teal-light)"><h3 style="color:var(--teal)">✅ Protocolo de reabilitação — após cada treino com corrida ou cardio</h3></div>
+    <div class="scce-body">
+      <table class="ex">
+        <thead><tr><th style="width:35%">Técnica</th><th style="width:20%">Dosagem</th><th>Como fazer</th></tr></thead>
+        <tbody>
+          <tr><td>Gelo nos compartimentos afetados</td><td>15min</td><td class="note">Saco de gelo sobre tibial e fibulares · elevação da perna</td></tr>
+          <tr><td>Massagem superficial tibial anterior</td><td>3min/lado</td><td class="note">Deslizamento longitudinal suave · nunca pressão profunda em dor aguda</td></tr>
+          <tr><td>Alongamento tibial anterior</td><td>3×45s/lado</td><td class="note">Sentado no chão, pé dobrado por baixo, sentar suavemente sobre os calcanhares</td></tr>
+          <tr><td>Mobilização tornozelo em carga</td><td>2×15/lado</td><td class="note">Em pé, joelho vai à frente mantendo calcanhar no chão</td></tr>
+          <tr><td>Elevação da perna deitado</td><td>5min</td><td class="note">Pernas elevadas 45° acima do coração · reduzir pressão compartimental</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="scce-card">
+    <div class="scce-head" style="background:var(--purple-light);border-color:var(--purple-light)"><h3 style="color:var(--purple)">🏋 Exercícios de fortalecimento seguro para corredores com SCCE</h3></div>
+    <div class="scce-body">
+      <div class="tip" style="margin-bottom:16px"><span>💡</span><span>O fortalecimento do glúteo médio e mínimo é fundamental — esses músculos controlam o valgo do joelho e a pronação do pé, reduzindo a carga transferida ao tibial anterior e fibulares.</span></div>
+      <table class="ex">
+        <thead><tr><th style="width:35%">Exercício</th><th style="width:20%">Séries</th><th>Objetivo</th></tr></thead>
+        <tbody>
+          <tr><td>Clamshell com elástico</td><td>3×20/lado</td><td class="note">Glúteo médio · rotação externa de quadril</td></tr>
+          <tr><td>Monster walk lateral com elástico</td><td>3×15 passadas/lado</td><td class="note">Glúteo médio em cadeia cinética</td></tr>
+          <tr><td>Single-leg deadlift (peso corporal)</td><td>3×12/lado</td><td class="note">Estabilidade de quadril + isquiotibial</td></tr>
+          <tr><td>Copenhagen plank</td><td>3×20s/lado</td><td class="note">Adutores · estabilidade pélvica</td></tr>
+          <tr><td>Tibial raise (elevação de ponta de pé inversa)</td><td>3×20</td><td class="note">Fortalece tibial anterior com amplitude controlada</td></tr>
+          <tr><td>Step up baixo (10cm)</td><td>3×12/lado</td><td class="note">Progressão funcional · glúteo + controle</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="scce-card">
+    <div class="scce-head" style="background:var(--amber-light);border-color:var(--amber-light)"><h3 style="color:var(--amber)">⚡ Sinais de alerta — quando parar imediatamente</h3></div>
+    <div class="scce-body">
+      <div class="grid-2">
+        <div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Formigamento ou dormência no pé durante o exercício</span></div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Pé caindo ou dificuldade de dorsiflexão (drop foot)</span></div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Sensação de "inchaço interno" intenso na perna</span></div>
+        </div>
+        <div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Dor que não cede após 30min do fim do treino</span></div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Sintomas que aparecem mais cedo que na sessão anterior</span></div>
+          <div class="list-item"><div class="li-dot dot-red" style="margin-top:5px"></div><span>Qualquer piora da sensibilidade ou força no pé</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NUTRIÇÃO -->
+<div class="section" id="tab-nutri">
+  <div class="sec-title">Nutrição para corrida + shape atlético cheio</div>
+  <div class="sec-sub">Estratégia para ganhar/manter massa magra e ter combustível para correr bem</div>
+
+  <div class="info"><span>ℹ️</span><span>Para ter shape atlético e cheio <strong>sem ficar magro demais</strong>, o objetivo é um superávit calórico leve (+200–300 kcal) nas Fases 1 e 2, e manutenção calórica na Fase 3. Proteína alta o tempo todo para preservar massa durante os treinos de corrida.</span></div>
+
+  <div style="margin:24px 0 8px;font-weight:500;font-size:15px">Fase 1 e 2 · Construção de massa (superávit leve)</div>
+  <div class="nutri-grid">
+    <div class="nc"><div class="nc-label">Calorias</div><div class="nc-val" style="font-size:16px;margin-top:4px">3000–3400</div><div class="nc-unit">kcal/dia</div></div>
+    <div class="nc"><div class="nc-label">Proteína</div><div class="nc-val">180–210g</div><div class="nc-unit">por dia · 2,2g/kg</div></div>
+    <div class="nc"><div class="nc-label">Carboidrato</div><div class="nc-val">350–400g</div><div class="nc-unit">por dia</div></div>
+    <div class="nc"><div class="nc-label">Gordura</div><div class="nc-val">80–100g</div><div class="nc-unit">por dia</div></div>
+  </div>
+
+  <div style="margin:24px 0 8px;font-weight:500;font-size:15px">Fase 3 · Performance na corrida (manutenção)</div>
+  <div class="nutri-grid">
+    <div class="nc"><div class="nc-label">Calorias</div><div class="nc-val" style="font-size:16px;margin-top:4px">2800–3200</div><div class="nc-unit">kcal/dia</div></div>
+    <div class="nc"><div class="nc-label">Proteína</div><div class="nc-val">175–200g</div><div class="nc-unit">por dia</div></div>
+    <div class="nc"><div class="nc-label">Carboidrato</div><div class="nc-val">330–380g</div><div class="nc-unit">por dia · prioridade</div></div>
+    <div class="nc"><div class="nc-label">Gordura</div><div class="nc-val">70–90g</div><div class="nc-unit">por dia</div></div>
+  </div>
+
+  <div class="workout-card" style="margin-top:24px">
+    <div class="wc-head"><div class="wc-ico" style="background:var(--teal-light)">🥗</div><div><div class="wc-title">Estratégia nutricional por tipo de dia</div><div class="wc-meta">Como ajustar carboidratos conforme o treino</div></div></div>
+    <div class="wc-body">
+      <table class="ex">
+        <thead><tr><th style="width:25%">Dia</th><th>Estratégia</th><th>Foco</th></tr></thead>
+        <tbody>
+          <tr><td>Treino de força pesado</td><td class="note">CHO alto · proteína alta · calorias máximas</td><td class="note">Síntese proteica + força</td></tr>
+          <tr><td>Corrida longa (long run)</td><td class="note">CHO alto antes e depois · gel a cada 40min se &gt;50min</td><td class="note">Combustível + recuperação</td></tr>
+          <tr><td>Corrida fácil / bike</td><td class="note">CHO moderado · proteína alta</td><td class="note">Recuperação</td></tr>
+          <tr><td>Dia de descanso</td><td class="note">Reduzir CHO em ~80–100g · manter proteína</td><td class="note">Evitar excesso sem estímulo</td></tr>
+          <tr><td>Dia de força + corrida</td><td class="note">Força primeiro · CHO pré e pós ambos</td><td class="note">Dobrar a ingestão de CHO</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="workout-card">
+    <div class="wc-head"><div class="wc-ico" style="background:var(--purple-light)">💊</div><div><div class="wc-title">Suplementação com evidência</div><div class="wc-meta">Apenas o que tem respaldo científico sólido</div></div></div>
+    <div class="wc-body">
+      <table class="ex">
+        <thead><tr><th style="width:28%">Suplemento</th><th style="width:22%">Dose</th><th>Benefício</th></tr></thead>
+        <tbody>
+          <tr><td>Creatina monoidratada</td><td>3–5g/dia</td><td class="note">Maior evidência para força e massa · tomar a qualquer hora</td></tr>
+          <tr><td>Proteína em pó (whey)</td><td>conforme necessidade</td><td class="note">Complementar se não bater 180g de proteína pela alimentação</td></tr>
+          <tr><td>Cafeína</td><td>3–6mg/kg · 45min antes</td><td class="note">Performance na corrida e na força · não usar todo dia</td></tr>
+          <tr><td>Vitamina D3 + K2</td><td>2000–4000 UI/dia</td><td class="note">Função muscular e óssea · verificar exame antes</td></tr>
+          <tr><td>Magnésio</td><td>300–400mg à noite</td><td class="note">Qualidade do sono e recuperação muscular</td></tr>
+        </tbody>
+      </table>
+      <div class="tip" style="margin-top:16px"><span>💡</span><span>Para o shape atlético e cheio, a creatina é a mais importante — retém água intramuscular e aumenta força, dando o visual de músculo "cheio" que você mencionou. Combine com proteína alta e superávit leve.</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('visible');
+  event.target.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+</body>
+</html>
